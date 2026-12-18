@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoostSwap - Free Social Media Exchange</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header {
+      background: rgba(30, 41, 59, 0.95); padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .logo { font-size: 24px; font-weight: bold; color: #60a5fa; letter-spacing: 0.5px; cursor: pointer; }
+    .logo span { color: var(--success); }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .coin-badge {
+      background: rgba(245, 158, 11, 0.15); color: #fbbf24;
+      border: 1px solid #f59e0b; padding: 6px 12px; border-radius: 20px; font-weight: bold;
+    }
+    button {
+      cursor: pointer; border: none; border-radius: 8px; padding: 9px 16px;
+      font-weight: 600; transition: 0.2s; color: white; background: var(--primary); font-size: 14px;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: #059669; }
+    .btn-danger { background: var(--danger); }
+    .btn-secondary { background: var(--card-light); }
+    .btn-warning { background: var(--warning); color: #0f172a; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 16px; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 22px;
+      border: 1px solid #334155; margin-bottom: 20px;
+    }
+    .hidden { display: none !important; }
+
+    /* Home Page Styles */
+    .hero {
+      text-align: center; padding: 56px 20px 44px;
+      background: radial-gradient(circle at top, rgba(59,130,246,0.2), transparent 65%);
+      border-radius: 18px; border: 1px solid #334155; margin-bottom: 28px;
+    }
+    .hero h1 { font-size: 40px; margin: 0 0 14px; line-height: 1.2; }
+    .hero h1 span { color: #60a5fa; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 640px; margin: 0 auto 26px; line-height: 1.6; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-btns button { padding: 13px 26px; font-size: 16px; }
+
+    .platform-strip {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px;
+    }
+    .plat-pill {
+      background: #0f172a; border: 1px solid #334155; padding: 8px 16px;
+      border-radius: 30px; font-size: 13px; color: #cbd5e1; font-weight: 600;
+    }
+
+    .section-title { text-align: center; font-size: 26px; margin: 36px 0 18px; }
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 28px;
+    }
+    .feature-card {
+      background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 22px; text-align: center;
+    }
+    .feature-icon { font-size: 38px; margin-bottom: 10px; }
+    .feature-card h3 { margin: 6px 0 10px; color: #93c5fd; }
+    .feature-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    .tips-box {
+      background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(59,130,246,0.1));
+      border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 28px;
+    }
+    .tips-box ul { margin: 10px 0 0; padding-left: 20px; color: #cbd5e1; line-height: 1.8; font-size: 15px; }
+
+    footer {
+      text-align: center; padding: 24px 16px; color: var(--muted);
+      border-top: 1px solid #334155; font-size: 13px; margin-top: 40px;
+    }
+
+    /* App Styles */
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { background: var(--card-light); color: var(--text); }
+    .tab-btn.active { background: var(--primary); }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: white;
+      margin-top: 6px; margin-bottom: 14px; font-size: 14px;
+    }
+    label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .task-item {
+      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+      padding: 16px; margin-bottom: 12px; display: flex;
+      justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .task-info h4 { margin: 0 0 6px 0; font-size: 16px; }
+    .task-meta { font-size: 12px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+    .tag {
+      background: #1e293b; border: 1px solid #475569; padding: 2px 8px;
+      border-radius: 6px; color: #93c5fd; font-size: 11px;
+    }
+    .ad-box-item {
+      background: #0f172a; padding: 14px; border-radius: 8px;
+      border: 1px dashed #60a5fa; margin-bottom: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; font-size: 14px; }
+    th { color: var(--muted); }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;
+    }
+    .stat-card {
+      background: #0f172a; padding: 16px; border-radius: 10px; border: 1px solid #334155; text-align: center;
+    }
+    .stat-card h2 { margin: 6px 0 0 0; color: #60a5fa; }
+    .note { font-size: 13px; color: #fbbf24; background: rgba(245, 158, 11, 0.1); padding: 10px; border-radius: 8px; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="window.goHome()">Boost<span>Swap</span></div>
+  <div class="nav-right" id="headerGuestControls">
+    <button class="btn-secondary" onclick="window.showAuth('login')">Login</button>
+    <button class="btn-success" onclick="window.showAuth('signup')">Sign Up Free</button>
+  </div>
+  <div class="nav-right hidden" id="headerUserControls">
+    <div class="coin-badge">💰 <span id="userCoinsDisplay">0</span> Coins</div>
+    <button class="btn-warning hidden" id="adminNavBtn" onclick="window.switchTab('admin')">⚙️ Admin Panel</button>
+    <button class="btn-secondary" onclick="window.logoutUser()">Logout</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HOME PAGE (Landing Page for Visitors) -->
+  <div id="homeSection">
+    <div class="hero">
+      <h1>Grow Your Social Media <span>100% Free</span></h1>
+      <p>No real money involved. BoostSwap is a safe, creator-to-creator exchange platform where you earn free coins by watching, liking, and following others — then spend coins to grow your own channels.</p>
+      <div class="hero-btns">
+        <button class="btn-success" onclick="window.showAuth('signup')">🚀 Get Started Free</button>
+        <button class="btn-secondary" onclick="window.showAuth('login')">🔑 Login to Account</button>
+      </div>
+      <div class="platform-strip">
+        <div class="plat-pill">📺 YouTube</div>
+        <div class="plat-pill">👍 Facebook</div>
+        <div class="plat-pill">📸 Instagram</div>
+        <div class="plat-pill">🎵 TikTok</div>
+        <div class="plat-pill">✈️ Telegram</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">How BoostSwap Works</h2>
+    <div class="grid-3">
+      <div class="feature-card">
+        <div class="feature-icon">1️⃣</div>
+        <h3>Create a Free Account</h3>
+        <p>Sign up in seconds with your email address. New members get <b>20 free starter coins</b> to promote their first link right away.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">2️⃣</div>
+        <h3>Complete Simple Tasks</h3>
+        <p>Open or copy task links directly in the original YouTube, Facebook, Instagram, TikTok, or Telegram app. Wait for the timer and earn 1 coin per task.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">3️⃣</div>
+        <h3>Promote Your Own Links</h3>
+        <p>Use your earned coins to add your videos or channels. You can request direct links, search-by-name views, and optional screenshot proof.</p>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h2 style="margin-top:0; color:#10b981;">💡 Tips for Best Results</h2>
+      <ul>
+        <li><b>Use Search by Name:</b> Asking users to search your channel or video name instead of only clicking a link looks more natural.</li>
+        <li><b>Keep Watch Time Realistic:</b> Setting 15–30 seconds gives creators a smoother experience and encourages more completions.</li>
+        <li><b>Optional Screenshot Proof:</b> Turn on screenshot verification whenever you want extra assurance that the action was completed.</li>
+        <li><b>No Money Needed:</b> Never pay real money to anyone on this platform. Everything runs strictly on free community coins.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- LOGIN & SIGN UP SECTION -->
+  <div class="card hidden" id="authSection" style="max-width: 440px; margin: 40px auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0;">Login to BoostSwap</h2>
+      <button class="btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="window.goHome()">← Home</button>
+    </div>
+    <p style="color: var(--muted); font-size: 14px;">No real money involved. Earn free coins by watching, liking, and following others.</p>
+    <label>Full Name (for New Account)</label>
+    <input type="text" id="authName" placeholder="e.g. Rakib Gaming" />
+    <label>Email Address</label>
+    <input type="email" id="authEmail" placeholder="example@gmail.com" />
+    <label>Password (min. 6 characters)</label>
+    <input type="password" id="authPassword" placeholder="******" />
+    <div style="display:flex; gap:10px;">
+      <button style="flex:1; padding: 12px;" onclick="window.loginEmail()">Login</button>
+      <button class="btn-success" style="flex:1; padding: 12px;" onclick="window.signupEmail()">Sign Up</button>
+    </div>
+    <div id="authMsg" style="margin-top:12px; font-size:13px; color:#f87171;"></div>
+  </div>
+
+  <!-- MAIN DASHBOARD (After Login) -->
+  <div id="appSection" class="hidden">
+    <div class="tabs">
+      <button class="tab-btn active" id="btnTabTasks" onclick="window.switchTab('tasks')">🔥 Earn Coins</button>
+      <button class="tab-btn" id="btnTabAdd" onclick="window.switchTab('add')">➕ Add My Link</button>
+      <button class="tab-btn hidden" id="btnTabAdmin" onclick="window.switchTab('admin')">⚙️ Admin Panel</button>
+    </div>
+
+    <!-- Tab 1: Available Tasks -->
+    <div id="tabTasks" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h3 style="margin:0;">Available Tasks</h3>
+        <span style="font-size:13px; color:var(--muted);">Tasks Completed: <b id="userDoneCount" style="color:white;">0</b></span>
+      </div>
+      <p style="color:var(--muted); font-size:13px;">Open or copy the link to visit the original app, wait for the timer to finish, then click "Verify & Claim".</p>
+      <div id="adminAdBanner" class="hidden note" style="border: 1px solid #f59e0b;"></div>
+      <div id="tasksList"><p style="color:var(--muted);">Loading tasks...</p></div>
+    </div>
+
+    <!-- Tab 2: Add My Link -->
+    <div id="tabAdd" class="card hidden">
+      <h3 style="margin-top:0;">Promote Your Channel or Video</h3>
+      <div class="note">
+        Current Admin Fee: <b><span id="commissionShow">5</span>%</b>. If you spend <b>100 Coins</b>, you will receive <b><span id="netActionsShow">95</span> actions</b>.
+      </div>
+
+      <label>Select Platform</label>
+      <select id="newPlatform">
+        <option value="YouTube">YouTube</option>
+        <option value="Facebook">Facebook</option>
+        <option value="Instagram">Instagram</option>
+        <option value="TikTok">TikTok</option>
+        <option value="Telegram">Telegram</option>
+      </select>
+
+      <label>Action Type</label>
+      <select id="newType">
+        <option value="Subscribe / Follow">Subscribe / Follow</option>
+        <option value="Video View + Like">Video View + Like</option>
+        <option value="View + Like + Comment">View + Like + Comment</option>
+        <option value="Search by Name">Search by Name</option>
+      </select>
+
+      <label>Title or Instructions (e.g. "Search 'Amr Gaming' on YouTube & watch 30s")</label>
+      <input type="text" id="newTitle" placeholder="Enter task title or search instruction" />
+
+      <label>Direct Link (optional if Search by Name)</label>
+      <input type="url" id="newLink" placeholder="https://..." />
+
+      <label>Required Watch Time (seconds)</label>
+      <input type="number" id="newSeconds" value="15" min="5" max="300" />
+
+      <label>Coin Budget (1 coin per action)</label>
+      <input type="number" id="newBudget" value="20" min="5" />
+
+      <label>Require Screenshot Proof?</label>
+      <select id="newScreenshot">
+        <option value="no">No, timer only</option>
+        <option value="yes">Yes, require screenshot upload</option>
+      </select>
+
+      <button class="btn-success" onclick="window.addUserTask()">Publish Task</button>
+    </div>
+
+    <!-- Tab 3: Admin Panel (English Only) -->
+    <div id="tabAdmin" class="card hidden">
+      <h2 style="margin-top:0; color:#fbbf24;">⚙️ Admin Control Panel</h2>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div style="color:var(--muted); font-size:13px;">Total Registered Users</div>
+          <h2 id="statTotalUsers">0</h2>
+        </div>
+        <div class="stat-card">
+          <div style="color:var(--muted); font-size:13px;">Admin Pool (Collected Coins)</div>
+          <h2 id="statAdminPool">0</h2>
+        </div>
+        <div class="stat-card">
+          <div style="color:var(--muted); font-size:13px;">Active Promo Ads</div>
+          <h2 id="statTotalAds">0</h2>
+        </div>
+      </div>
+
+      <div style="background:#0f172a; padding:16px; border-radius:10px; border:1px solid #334155; margin-bottom:20px;">
+        <h3 style="margin-top:0;">1. Commission & Ad Frequency Settings</h3>
+        <label>Commission Percentage (%) — e.g. 5 or 10</label>
+        <input type="number" id="adminCommissionInput" min="0" max="50" value="5" />
+        <label>Show Ad Every (X) Completed Tasks — e.g. 5 or 10</label>
+        <input type="number" id="adminAdFreqInput" min="1" max="100" value="5" />
+        <button class="btn-success" onclick="window.saveAdminSettings()">Save Settings</button>
+      </div>
+
+      <div style="background:#0f172a; padding:16px; border-radius:10px; border:1px solid #334155; margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0;">2. Manage Promo Ads / Links</h3>
+          <button onclick="window.addAdInputField()">➕ Add New Ad Box</button>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-top:0;">Click the + button to add as many promo links as you want in sequence.</p>
+        <div id="adminAdsContainer"></div>
+        <button class="btn-success" style="margin-top:10px;" onclick="window.saveAdminAds()">Save All Ads</button>
+      </div>
+
+      <div style="background:#0f172a; padding:16px; border-radius:10px; border:1px solid #334155; overflow-x:auto;">
+        <h3 style="margin-top:0;">3. Registered Users List (ID & Balance)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Coin Balance</th>
+              <th>Tasks Done</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 BoostSwap — Free Community Social Exchange. No real money transactions.
+</footer>
+
+<!-- Timer & Verification Modal -->
+<div id="taskModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.8); display:flex; align-items:center; justify-content:center; z-index:200; padding:16px;">
+  <div class="card" style="max-width:450px; width:100%; margin:0;">
+    <h3 id="modalTitle" style="margin-top:0;">Task in Progress...</h3>
+    <p id="modalDesc" style="color:var(--muted); font-size:14px;"></p>
+    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+      <button onclick="window.openCurrentTaskLink()">🔗 Open Link</button>
+      <button class="btn-secondary" onclick="window.copyCurrentTaskLink()">📋 Copy Link</button>
+    </div>
+    <div style="font-size:18px; font-weight:bold; color:#fbbf24; margin-bottom:14px;">
+      Time Remaining: <span id="modalTimer">15</span>s
+    </div>
+    <div id="modalScreenshotBox" class="hidden">
+      <label>Upload Screenshot Proof (Required)</label>
+      <input type="file" id="modalScreenshotFile" accept="image/*" />
+    </div>
+    <div style="display:flex; gap:10px; margin-top:10px;">
+      <button id="modalClaimBtn" class="btn-success" disabled onclick="window.claimTaskReward()">Verify & Claim 1 Coin</button>
+      <button class="btn-danger" onclick="window.closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
+    collection, getDocs, increment
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCaWPqqter5R5Ynee40NAT6hCioDqk2HN8",
+    authDomain: "boostswap-e00af.firebaseapp.com",
+    projectId: "boostswap-e00af",
+    storageBucket: "boostswap-e00af.firebasestorage.app",
+    messagingSenderId: "857839815096",
+    appId: "1:857839815096:web:be7752f323029101c3a74d",
+    measurementId: "G-SDKWHM8WDH"
+  };
+
+  const ADMIN_EMAIL = "mohammadrakibkhan238@gmail.com";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUserData = null;
+  let globalSettings = { commission: 5, adFrequency: 5, adminPool: 0, adminAds: [] };
+  let activeTask = null;
+  let timerInterval = null;
+
+  window.showAuth = () => {
+    document.getElementById("homeSection").classList.add("hidden");
+    document.getElementById("authSection").classList.remove("hidden");
+  };
+
+  window.goHome = () => {
+    if (auth.currentUser) {
+      window.switchTab("tasks");
+    } else {
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("homeSection").classList.remove("hidden");
+    }
+  };
+
+  async function loadGlobalSettings() {
+    const ref = doc(db, "settings", "global");
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      globalSettings = snap.data();
+    } else {
+      globalSettings = {
+        commission: 5,
+        adFrequency: 5,
+        adminPool: 0,
+        adminAds: [{ title: "BoostSwap Official", link: "https://www.youtube.com/" }]
+      };
+      await setDoc(ref, globalSettings);
+    }
+    document.getElementById("commissionShow").innerText = globalSettings.commission;
+    document.getElementById("netActionsShow").innerText = Math.max(0, 100 - globalSettings.commission);
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      document.getElementById("homeSection").classList.remove("hidden");
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("headerGuestControls").classList.remove("hidden");
+      document.getElementById("headerUserControls").classList.add("hidden");
+      return;
+    }
+
+    const userRef = doc(db, "users", user.uid);
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      currentUserData = { uid: user.uid, ...snap.data() };
+    } else {
+      const newProfile = {
+        id: "USR-" + Math.floor(10000 + Math.random() * 90000),
+        name: user.email.split("@")[0],
+        email: user.email,
+        coins: 20,
+        tasksDone: 0
+      };
+      await setDoc(userRef, newProfile);
+      currentUserData = { uid: user.uid, ...newProfile };
+    }
+
+    await loadGlobalSettings();
+
+    document.getElementById("homeSection").classList.add("hidden");
+    document.getElementById("authSection").classList.add("hidden");
+    document.getElementById("appSection").classList.remove("hidden");
+    document.getElementById("headerGuestControls").classList.add("hidden");
+    document.getElementById("headerUserControls").classList.remove("hidden");
+    document.getElementById("userCoinsDisplay").innerText = currentUserData.coins;
+    document.getElementById("userDoneCount").innerText = currentUserData.tasksDone;
+
+    if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      document.getElementById("adminNavBtn").classList.remove("hidden");
+      document.getElementById("btnTabAdmin").classList.remove("hidden");
+    } else {
+      document.getElementById("adminNavBtn").classList.add("hidden");
+      document.getElementById("btnTabAdmin").classList.add("hidden");
+    }
+
+    await window.renderTasks();
+  });
+
+  window.loginEmail = async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    const pass = document.getElementById("authPassword").value;
+    const msg = document.getElementById("authMsg");
+    msg.innerText = "";
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (e) {
+      msg.innerText = "Login failed: " + e.message;
+    }
+  };
+
+  window.signupEmail = async () => {
+    const name = document.getElementById("authName").value.trim() || "User";
+    const email = document.getElementById("authEmail").value.trim();
+    const pass = document.getElementById("authPassword").value;
+    const msg = document.getElementById("authMsg");
+    msg.innerText = "";
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", cred.user.uid), {
+        id: "USR-" + Math.floor(10000 + Math.random() * 90000),
+        name,
+        email,
+        coins: 20,
+        tasksDone: 0
+      });
+    } catch (e) {
+      msg.innerText = "Sign up failed: " + e.message;
+    }
+  };
+
+  window.logoutUser = async () => {
+    await signOut(auth);
+  };
+
+  window.switchTab = async (tab) => {
+    ["tabTasks", "tabAdd", "tabAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    ["btnTabTasks", "btnTabAdd", "btnTabAdmin"].forEach(id => document.getElementById(id).classList.remove("active"));
+
+    if (tab === "tasks") {
+      document.getElementById("tabTasks").classList.remove("hidden");
+      document.getElementById("btnTabTasks").classList.add("active");
+      await window.renderTasks();
+    } else if (tab === "add") {
+      document.getElementById("tabAdd").classList.remove("hidden");
+      document.getElementById("btnTabAdd").classList.add("active");
+      await loadGlobalSettings();
+    } else if (tab === "admin") {
+      document.getElementById("tabAdmin").classList.remove("hidden");
+      document.getElementById("btnTabAdmin").classList.add("active");
+      await window.renderAdminPanel();
+    }
+  };
+
+  window.renderTasks = async () => {
+    const list = document.getElementById("tasksList");
+    list.innerHTML = "<p style='color:var(--muted);'>Loading tasks...</p>";
+
+    const banner = document.getElementById("adminAdBanner");
+    const ads = globalSettings.adminAds || [];
+    if (currentUserData.tasksDone > 0 && currentUserData.tasksDone % (globalSettings.adFrequency || 5) === 0 && ads.length > 0) {
+      const adIndex = (Math.floor(currentUserData.tasksDone / (globalSettings.adFrequency || 5)) - 1) % ads.length;
+      const ad = ads[adIndex];
+      banner.classList.remove("hidden");
+      banner.innerHTML = `⭐ <b>Featured Promo Ad:</b> ${ad.title} — <a href="${ad.link}" target="_blank" style="color:#60a5fa; text-decoration:underline;">Open Link</a>`;
+    } else {
+      banner.classList.add("hidden");
+    }
+
+    const snap = await getDocs(collection(db, "tasks"));
+    const available = [];
+    snap.forEach(d => {
+      const data = d.data();
+      if (data.remaining > 0) available.push({ docId: d.id, ...data });
+    });
+
+    list.innerHTML = "";
+    if (available.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted);'>No tasks available right now. Add your link to get started!</p>";
+      return;
+    }
+
+    available.forEach(t => {
+      const div = document.createElement("div");
+      div.className = "task-item";
+      const safeLink = (t.link || "").replace(/'/g, "");
+      div.innerHTML = `
+        <div class="task-info">
+          <h4>${t.title}</h4>
+          <div class="task-meta">
+            <span class="tag">${t.platform}</span>
+            <span class="tag">${t.type}</span>
+            <span>⏱️ ${t.seconds}s</span>
+            <span>Remaining: ${t.remaining}</span>
+            ${t.screenshot === "yes" ? "<span style='color:#fbbf24;'>📸 Screenshot Required</span>" : ""}
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" onclick="window.copyText('${safeLink}')">Copy</button>
+          <button onclick='window.startTask(${JSON.stringify(t).replace(/'/g, "&apos;")})'>Start (+1)</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  };
+
+  window.copyText = (text) => {
+    if (!text) return alert("No direct link provided for this task (Search by Name).");
+    navigator.clipboard.writeText(text);
+    alert("Link copied to clipboard!");
+  };
+
+  window.startTask = (t) => {
+    activeTask = t;
+    document.getElementById("modalTitle").innerText = t.platform + " - " + t.type;
+    document.getElementById("modalDesc").innerText = t.title;
+    document.getElementById("modalTimer").innerText = t.seconds;
+    document.getElementById("modalClaimBtn").disabled = true;
+
+    const ssBox = document.getElementById("modalScreenshotBox");
+    if (t.screenshot === "yes") ssBox.classList.remove("hidden");
+    else ssBox.classList.add("hidden");
+
+    document.getElementById("taskModal").classList.remove("hidden");
+
+    let left = t.seconds;
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      left--;
+      document.getElementById("modalTimer").innerText = left;
+      if (left <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById("modalClaimBtn").disabled = false;
+      }
+    }, 1000);
+  };
+
+  window.openCurrentTaskLink = () => {
+    if (activeTask && activeTask.link) window.open(activeTask.link, "_blank");
+    else alert("No direct link. Please search using the title instructions.");
+  };
+
+  window.copyCurrentTaskLink = () => {
+    if (activeTask) window.copyText(activeTask.link);
+  };
+
+  window.claimTaskReward = async () => {
+    if (activeTask.screenshot === "yes") {
+      const file = document.getElementById("modalScreenshotFile").files[0];
+      if (!file) return alert("Please upload a screenshot proof first!");
+    }
+
+    await updateDoc(doc(db, "users", currentUserData.uid), {
+      coins: increment(1),
+      tasksDone: increment(1)
+    });
+    await updateDoc(doc(db, "tasks", activeTask.docId), {
+      remaining: increment(-1)
+    });
+
+    currentUserData.coins += 1;
+    currentUserData.tasksDone += 1;
+    document.getElementById("userCoinsDisplay").innerText = currentUserData.coins;
+    document.getElementById("userDoneCount").innerText = currentUserData.tasksDone;
+
+    window.closeModal();
+    await window.renderTasks();
+    alert("Success! You earned 1 coin.");
+  };
+
+  window.closeModal = () => {
+    clearInterval(timerInterval);
+    document.getElementById("taskModal").classList.add("hidden");
+    document.getElementById("modalScreenshotFile").value = "";
+  };
+
+  window.addUserTask = async () => {
+    const budget = parseInt(document.getElementById("newBudget").value) || 0;
+    const title = document.getElementById("newTitle").value.trim();
+    if (!title) return alert("Please enter a title or instruction!");
+    if (budget < 5) return alert("Minimum budget is 5 coins!");
+    if (currentUserData.coins < budget) return alert("Insufficient coin balance!");
+
+    const fee = Math.round((budget * (globalSettings.commission || 5)) / 100);
+    const netActions = budget - fee;
+
+    await updateDoc(doc(db, "users", currentUserData.uid), {
+      coins: increment(-budget)
+    });
+    await updateDoc(doc(db, "settings", "global"), {
+      adminPool: increment(fee)
+    });
+    await addDoc(collection(db, "tasks"), {
+      platform: document.getElementById("newPlatform").value,
+      type: document.getElementById("newType").value,
+      title,
+      link: document.getElementById("newLink").value.trim(),
+      seconds: parseInt(document.getElementById("newSeconds").value) || 15,
+      remaining: netActions,
+      screenshot: document.getElementById("newScreenshot").value,
+      owner: currentUserData.email
+    });
+
+    currentUserData.coins -= budget;
+    globalSettings.adminPool = (globalSettings.adminPool || 0) + fee;
+    document.getElementById("userCoinsDisplay").innerText = currentUserData.coins;
+    alert(`Task published! Admin fee: ${fee} coins. You will receive ${netActions} actions.`);
+    await window.switchTab("tasks");
+  };
+
+  window.renderAdminPanel = async () => {
+    await loadGlobalSettings();
+    const usersSnap = await getDocs(collection(db, "users"));
+    document.getElementById("statTotalUsers").innerText = usersSnap.size;
+    document.getElementById("statAdminPool").innerText = globalSettings.adminPool || 0;
+    document.getElementById("statTotalAds").innerText = (globalSettings.adminAds || []).length;
+
+    document.getElementById("adminCommissionInput").value = globalSettings.commission;
+    document.getElementById("adminAdFreqInput").value = globalSettings.adFrequency;
+
+    const adsCont = document.getElementById("adminAdsContainer");
+    adsCont.innerHTML = "";
+    (globalSettings.adminAds || []).forEach(ad => window.appendAdFieldDOM(ad.title, ad.link));
+
+    const tbody = document.getElementById("adminUsersTable");
+    tbody.innerHTML = "";
+    usersSnap.forEach(d => {
+      const u = d.data();
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${u.id || "-"}</td><td>${u.name || "-"}</td><td>${u.email || "-"}</td><td>${u.coins || 0}</td><td>${u.tasksDone || 0}</td>`;
+      tbody.appendChild(tr);
+    });
+  };
+
+  window.appendAdFieldDOM = (title = "", link = "") => {
+    const adsCont = document.getElementById("adminAdsContainer");
+    const div = document.createElement("div");
+    div.className = "ad-box-item";
+    div.innerHTML = `
+      <label>Ad Title</label>
+      <input type="text" class="ad-title-in" value="${title}" placeholder="e.g. Watch my new video" />
+      <label>Ad Link</label>
+      <input type="url" class="ad-link-in" value="${link}" placeholder="https://..." />
+      <button class="btn-danger" style="padding:4px 10px; font-size:12px;" onclick="this.parentElement.remove()">Remove</button>
+    `;
+    adsCont.appendChild(div);
+  };
+
+  window.addAdInputField = () => window.appendAdFieldDOM("", "");
+
+  window.saveAdminAds = async () => {
+    const titles = document.querySelectorAll(".ad-title-in");
+    const links = document.querySelectorAll(".ad-link-in");
+    const newAds = [];
+    titles.forEach((t, i) => {
+      const title = t.value.trim();
+      const link = links[i].value.trim();
+      if (title && link) newAds.push({ title, link });
+    });
+    await updateDoc(doc(db, "settings", "global"), { adminAds: newAds });
+    globalSettings.adminAds = newAds;
+    document.getElementById("statTotalAds").innerText = newAds.length;
+    alert("All ads saved to Firebase successfully!");
+  };
+
+  window.saveAdminSettings = async () => {
+    const commission = parseInt(document.getElementById("adminCommissionInput").value) || 0;
+    const adFrequency = parseInt(document.getElementById("adminAdFreqInput").value) || 1;
+    await updateDoc(doc(db, "settings", "global"), { commission, adFrequency });
+    globalSettings.commission = commission;
+    globalSettings.adFrequency = adFrequency;
+    document.getElementById("commissionShow").innerText = commission;
+    document.getElementById("netActionsShow").innerText = Math.max(0, 100 - commission);
+    alert("Commission & Ad Frequency settings saved to Firebase!");
+  };
+</script>
+</body>
+</html>
