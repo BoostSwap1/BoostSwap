@@ -170,6 +170,21 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
   </style>
+  <script>
+    window.__authReady = false;
+    window.__authQueue = [];
+    window.setAuthMode = window.setAuthMode || function (mode) {
+      window.__authQueue.push(["setAuthMode", mode]);
+    };
+    window.submitAuth = window.submitAuth || function () {
+      const err = document.getElementById("authError");
+      if (err) err.innerText = "Loading sign-in module... please wait a moment and try again.";
+    };
+    window.openAdminLoginModal = window.openAdminLoginModal || function () {
+      document.getElementById("adminLoginModal")?.classList.remove("hidden");
+    };
+    window.updateChargePreview = window.updateChargePreview || function () {};
+  </script>
 </head>
 <body>
   <div id="pwaInstallBanner" class="pwa-banner hidden">
@@ -666,28 +681,50 @@
     Website: [{ label: "Blog / Website Visit (1 Credit)", rate: 1 }]
   };
 
-  window.syncServiceOptions = () => {
-    const plat = document.getElementById("campPlatform").value;
+  window.getUnitCreditRate = () => {
     const sel = document.getElementById("campService");
+    const opt = sel?.options?.[sel.selectedIndex];
+    if (opt?.dataset?.watchTime === "1") {
+      return Math.max(1, parseInt((document.getElementById("campWatchTier")?.value || "30s|1").split("|")[1], 10) || 1);
+    }
+    return Math.max(1, parseInt(opt?.dataset?.rate || "1", 10) || 1);
+  };
+
+  window.updateChargePreview = () => {
+    const qty = Math.max(1, parseInt(document.getElementById("campQty")?.value) || 1);
+    const rate = window.getUnitCreditRate();
+    const totalCharge = qty * rate;
+    const fee = Math.round((qty * (cfg.commission ?? 5)) / 100);
+    const elRate = document.getElementById("previewRate");
+    const elCharge = document.getElementById("previewCharge");
+    const elNet = document.getElementById("previewNet");
+    if (elRate) elRate.innerText = rate;
+    if (elCharge) elCharge.innerText = totalCharge;
+    if (elNet) elNet.innerText = Math.max(1, qty - fee);
+  };
+
+  window.onServiceChange = () => {
+    const sel = document.getElementById("campService");
+    const opt = sel?.options?.[sel.selectedIndex];
+    document.getElementById("watchTimeTierBox")?.classList.toggle("hidden", opt?.dataset?.watchTime !== "1");
+    window.updateChargePreview();
+  };
+
+  window.syncServiceOptions = () => {
+    const plat = document.getElementById("campPlatform")?.value || "YouTube";
+    const sel = document.getElementById("campService");
+    if (!sel) return;
     sel.innerHTML = "";
     (SERVICE_MAP[plat] || [{ label: "Views (1 Credit)", rate: 1 }]).forEach(item => {
       const o = document.createElement("option");
-      o.value = item.label; o.dataset.rate = String(item.rate); o.dataset.watchTime = item.isWatchTime ? "1" : "0";
-      o.textContent = item.label; sel.appendChild(o);
+      o.value = item.label;
+      o.dataset.rate = String(item.rate);
+      o.dataset.watchTime = item.isWatchTime ? "1" : "0";
+      o.textContent = item.label;
+      sel.appendChild(o);
     });
     window.onServiceChange();
   };
-  window.onServiceChange = () => {
-    const opt = document.getElementById("campService").options[document.getElementById("campService").selectedIndex];
-    document.getElementById("watchTimeTierBox").classList.toggle("hidden", opt?.dataset?.watchTime !== "1");
-    window.updateChargePreview();
-  };
-  window.getUnitCreditRate = () => {
-    const opt = document.getElementById("campService").options[document.getElementById("campService").selectedIndex];
-    if (opt?.dataset?.watchTime === "1") return Math.max(1, parseInt((document.getElementById("campWatchTier").value || "30s|1").split("|")[1], 10) || 1);
-    return Math.max(1, parseInt(opt?.dataset?.rate || "1", 10) || 1);
-  };
-  window.syncServiceOptions();
 
   window.toggleTheme = () => document.body.classList.toggle("dark");
   window.toggleDrawer = (open) => document.getElementById("drawerBackdrop").classList.toggle("hidden", !open);
@@ -703,6 +740,12 @@
     document.getElementById("authSubmitBtn").innerText = isSignup ? "Sign Up" : "Sign In";
     document.getElementById("authError").innerText = "";
   };
+
+  window.__authReady = true;
+  (window.__authQueue || []).forEach(([fn, arg]) => {
+    if (fn === "setAuthMode") window.setAuthMode(arg);
+  });
+  window.__authQueue = [];
 
   window.loginGoogle = async () => {
     const err = document.getElementById("authError");
@@ -832,16 +875,6 @@
     if (sec === "earn") await window.renderTasks();
     if (sec === "mytasks") await window.renderMyTasks();
     if (sec === "admin") await window.renderAdmin();
-  };
-
-  window.updateChargePreview = () => {
-    const qty = Math.max(1, parseInt(document.getElementById("campQty").value) || 1);
-    const rate = window.getUnitCreditRate();
-    const totalCharge = qty * rate;
-    const fee = Math.round((qty * (cfg.commission ?? 5)) / 100);
-    document.getElementById("previewRate").innerText = rate;
-    document.getElementById("previewCharge").innerText = totalCharge;
-    document.getElementById("previewNet").innerText = Math.max(1, qty - fee);
   };
 
   function parseImageLinks(raw) {
@@ -985,6 +1018,8 @@
   };
   window.openPlatformEarn = async (plat) => { await window.navTo("earn"); document.getElementById("filterPlatform").value = plat; await window.renderTasks(); };
   window.openPlatformPromote = async (plat) => { await window.navTo("promote"); document.getElementById("campPlatform").value = plat; window.syncServiceOptions(); };
+
+  window.syncServiceOptions();
 </script>
 <script>
   let deferredPrompt = null;
