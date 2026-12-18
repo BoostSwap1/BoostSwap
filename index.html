@@ -45,25 +45,6 @@
     }
     .hidden { display: none !important; }
 
-    /* PWA Banner */
-    .pwa-banner {
-      background: linear-gradient(135deg, #4f46e5, #06b6d4, #ec4899);
-      color: #fff; padding: 10px 16px; display: flex; align-items: center;
-      justify-content: space-between; gap: 10px; font-size: 13px;
-      position: sticky; top: 0; z-index: 150;
-    }
-    .pwa-banner-left { display: flex; align-items: center; gap: 10px; }
-    .pwa-banner-icon {
-      width: 34px; height: 34px; border-radius: 10px; background: #fff;
-      color: #4f46e5; font-weight: 900; display: flex; align-items: center; justify-content: center;
-    }
-    .pwa-install-btn {
-      background: #fff; color: #0f172a; border: none; border-radius: 10px;
-      padding: 7px 14px; font-weight: 800; cursor: pointer; font-size: 12px;
-    }
-    .pwa-close-btn { background: transparent; border: none; color: #fff; font-size: 18px; cursor: pointer; padding: 0 4px; }
-
-    /* Home & Auth */
     .auth-wrap {
       width: 100%; max-width: 560px; margin: 22px auto; padding: 0 16px 64px;
       display: flex; flex-direction: column; gap: 18px;
@@ -74,7 +55,7 @@
         display: grid; grid-template-columns: 1.25fr 0.75fr;
         gap: 24px; align-items: start;
       }
-      .home-topbar-hero, .home-lower-grid, .auth-wrap .ad-slot { grid-column: 1 / -1; width: 100%; }
+      .home-topbar-hero, .auth-wrap .ad-slot { grid-column: 1 / -1; width: 100%; }
     }
     .home-topbar-hero {
       background: linear-gradient(125deg, #4f46e5 0%, #06b6d4 50%, #ec4899 100%);
@@ -84,40 +65,20 @@
     .home-topbar-hero h1 { margin: 0 0 6px; font-size: 28px; }
     .home-topbar-hero p { margin: 0; opacity: 0.96; font-size: 14px; }
 
-    .desktop-auth-pitch, .auth-card, .feature-box, .panel, .stat-box {
+    .auth-card, .panel, .stat-box, .desktop-auth-pitch {
       background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow);
     }
-    .desktop-auth-pitch { padding: 24px; }
-    .desktop-auth-pitch h2 { margin: 0 0 10px; font-size: 25px; line-height: 1.25; }
-    .desktop-auth-pitch p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .pitch-list { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.85; }
-
-    .home-logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-top: 14px; }
-    .home-logo-card {
-      background: linear-gradient(145deg, var(--surface-soft), rgba(99,102,241,0.12));
-      border: 1px solid var(--border); border-radius: 18px; padding: 13px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .home-logo-head { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; }
-    .home-logo-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
-
-    .home-lower-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .feature-box { padding: 20px; }
-    .feature-box h3 { margin: 0 0 8px; font-size: 16px; }
-    .feature-box p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
-
-    .auth-card { padding: 24px 20px; }
-    .trust-row { display: flex; justify-content: space-between; align-items: center; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; font-weight: 700; }
+    .desktop-auth-pitch, .auth-card { padding: 24px 20px; }
     .seg-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface-soft); padding: 6px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 16px; }
     .seg-btn { padding: 10px; border-radius: 12px; border: none; font-weight: 700; cursor: pointer; background: transparent; color: var(--muted); }
     .seg-btn.active { background: linear-gradient(125deg, #6366f1, #06b6d4); color: #fff; }
     label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 14px; margin-bottom: 12px; outline: none; }
     .btn-primary { width: 100%; padding: 12px 16px; border-radius: 14px; border: none; background: linear-gradient(125deg, #6366f1, #06b6d4, #ec4899); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .btn-google { width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+    .btn-google { width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer; margin-top: 10px; }
     .btn-light { background: #fff; color: #0f172a; border: none; border-radius: 14px; padding: 12px 16px; font-weight: 700; cursor: pointer; }
     .btn-glass { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); border-radius: 14px; padding: 12px 16px; font-weight: 700; cursor: pointer; }
 
-    /* App Layout */
     .topbar { position: sticky; top: 0; z-index: 90; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .top-left { display: flex; align-items: center; gap: 10px; }
     .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); cursor: pointer; font-size: 18px; }
@@ -126,14 +87,23 @@
     .avatar-chip { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--success)); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.65); z-index: 200; display: flex; }
-    .drawer { width: 295px; max-width: 85vw; height: 100%; background: var(--surface); border-right: 1px solid var(--border); padding: 20px 16px; overflow-y: auto; }
+    .drawer { width: 290px; max-width: 85vw; height: 100%; background: var(--surface); border-right: 1px solid var(--border); padding: 20px 16px; overflow-y: auto; }
     .drawer-coin-card { margin: 14px 0; padding: 14px; border-radius: 16px; background: linear-gradient(125deg, #4f46e5, #06b6d4, #10b981); color: #fff; display: flex; justify-content: space-between; align-items: center; }
     .drawer-item { width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: none; background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; margin-bottom: 4px; }
     .drawer-item:hover { background: var(--surface-soft); color: var(--primary); }
 
-    .shell { max-width: 1200px; margin: 0 auto; padding: 18px 16px 90px; }
-    .hero-banner { background: linear-gradient(125deg, #4f46e5 0%, #06b6d4 52%, #ec4899 100%); color: #fff; border-radius: 24px; padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
-    .hero-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .shell { max-width: 1200px; margin: 0 auto; padding: 18px 16px 92px; }
+    .dual-top-boxes { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+    @media (min-width: 760px) { .dual-top-boxes { grid-template-columns: 1fr 1fr; } }
+    .watch-box-card {
+      background: linear-gradient(125deg, #4f46e5 0%, #06b6d4 55%, #ec4899 100%);
+      border-radius: 22px; padding: 20px; box-shadow: var(--shadow); color: #fff;
+    }
+    .btn-big-box {
+      width: 100%; padding: 16px 18px; border-radius: 16px; border: none;
+      background: #ffffff; color: #0f172a; font-size: 18px; font-weight: 900; cursor: pointer;
+    }
+
     .stats-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
     @media (min-width: 720px) { .stats-4 { grid-template-columns: repeat(4, 1fr); } }
     .stat-box { padding: 16px; }
@@ -141,16 +111,7 @@
     .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .panel { padding: 20px; margin-bottom: 18px; }
     .preview-box { background: var(--surface-soft); border: 1px dashed var(--primary); border-radius: 16px; padding: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .task-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .btn-action { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
-    .btn-success { background: var(--success); color: #fff; border: none; border-radius: 12px; padding: 12px 16px; font-weight: 700; cursor: pointer; }
-    .btn-success:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-danger { background: var(--danger); color: #fff; border: none; border-radius: 12px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
-    .mini-pill { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--primary); border: 1px solid var(--border); cursor: pointer; }
-    .thumb-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .thumb-grid img { width: 92px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
 
-    /* Choose Platform Grid */
     .choose-plat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .choose-plat-icon {
       width: 38px; height: 38px; border-radius: 12px;
@@ -164,46 +125,40 @@
       background: var(--surface-soft); border: 2px solid var(--border); border-radius: 16px;
       padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 7px; cursor: pointer; color: var(--ink); font-weight: 700; font-size: 12.5px;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
     }
-    .cp-tile:active { transform: scale(0.96); }
     .cp-tile.active {
       border-color: var(--primary); background: rgba(99, 102, 241, 0.18);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
     }
     .cp-tile svg { width: 30px; height: 30px; }
 
-    /* Dedicated Large Ad Watch Panel */
+    .task-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-action { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 16px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .btn-success { background: var(--success); color: #fff; border: none; border-radius: 12px; padding: 12px 16px; font-weight: 700; cursor: pointer; }
+    .btn-success:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-danger { background: var(--danger); color: #fff; border: none; border-radius: 12px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    .mini-pill { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--surface-soft); color: var(--primary); border: 1px solid var(--border); cursor: pointer; }
+
     .ad-watch-hero {
       background: linear-gradient(145deg, var(--surface-soft), rgba(6,182,212,0.14));
-      border: 2px solid var(--accent); border-radius: 22px; padding: 22px 18px;
-      text-align: center; margin-bottom: 18px;
+      border: 2px solid var(--accent); border-radius: 22px; padding: 24px 18px; text-align: center;
     }
-    .ad-watch-badge {
-      display: inline-block; background: var(--accent); color: #04131a;
-      font-weight: 900; font-size: 12px; padding: 5px 14px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .ad-countdown-big { font-size: 42px; font-weight: 900; color: var(--warning); margin: 10px 0 4px; letter-spacing: 1px; }
-    .ad-watch-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
-    .ad-watch-actions button { min-width: 135px; font-size: 14.5px; padding: 12px 18px; }
+    .ad-countdown-big { font-size: 44px; font-weight: 900; color: var(--warning); margin: 12px 0; }
+    .ad-watch-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
 
-    .invite-box {
-      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(99,102,241,0.16));
-      border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px;
-    }
-
-    .ad-slot { margin: 18px auto; text-align: center; overflow-x: auto; max-width: 100%; }
+    .ad-slot { margin: 18px auto; text-align: center; overflow-x: auto; max-width: 100%; min-height: 12px; }
     .support-fab {
       position: fixed; right: 16px; bottom: 16px; z-index: 140;
       background: linear-gradient(125deg, #0088cc, #6366f1, #ec4899); color: #fff;
       border: none; border-radius: 999px; padding: 12px 18px; font-weight: 800;
       box-shadow: 0 12px 28px rgba(99,102,241,0.4); cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 8px;
     }
     .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.75); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .thumb-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .thumb-grid img { width: 80px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
   </style>
   <script>
     window.__authReady = false;
@@ -211,7 +166,7 @@
     window.setAuthMode = window.setAuthMode || function (mode) { window.__authQueue.push(["setAuthMode", mode]); };
     window.submitAuth = window.submitAuth || function () {
       const err = document.getElementById("authError");
-      if (err) err.innerText = "Loading sign-in module... please wait a moment and try again.";
+      if (err) err.innerText = "Loading sign-in module... please wait and try again.";
     };
     window.openAdminLoginModal = window.openAdminLoginModal || function () {
       document.getElementById("adminLoginModal")?.classList.remove("hidden");
@@ -220,92 +175,25 @@
   </script>
 </head>
 <body>
-  <div id="pwaInstallBanner" class="pwa-banner hidden">
-    <div class="pwa-banner-left">
-      <div class="pwa-banner-icon">⚡</div>
-      <div>
-        <div style="font-weight:800;">Install BoostSwap App</div>
-        <div style="font-size:11px; opacity:0.9;">Add to home screen for quick access</div>
-      </div>
-    </div>
-    <div style="display:flex; align-items:center; gap:6px;">
-      <button class="pwa-install-btn" id="pwaInstallBtn">⬇ Install</button>
-      <button class="pwa-close-btn" onclick="document.getElementById('pwaInstallBanner').classList.add('hidden')">×</button>
-    </div>
-  </div>
-
-  <!-- HOME & AUTH -->
+  <!-- AUTH -->
   <div id="authView" class="auth-wrap">
     <div class="home-topbar-hero">
       <div>
-        <h1>BoostSwap — Creator Exchange</h1>
-        <p>YouTube, Facebook, Instagram, TikTok ও Telegram-এ ফ্রি অর্গানিক গ্রোথ। ইনভাইটে +20 ক্রেডিট বোনাস।</p>
+        <h1>BoostSwap</h1>
+        <p>Free social exchange for YouTube, Facebook, Instagram, TikTok &amp; Telegram.</p>
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <div style="display:flex; gap:10px;">
         <button class="btn-light" type="button" onclick="document.getElementById('authEmail').focus()">Get Started</button>
         <button class="btn-glass" type="button" onclick="window.openAdminLoginModal()">Admin</button>
       </div>
     </div>
 
     <div class="desktop-auth-pitch">
-      <div class="trust-row" style="margin-bottom:14px;">
-        <span>🎁 Invite Bonus: +20 Credits</span>
-        <span>✓ 24h Smart Cooldown</span>
-      </div>
-      <h2>Grow Together With Zero Ad Spend</h2>
-      <p>একজনের ভিডিও অন্যজন দেখবে—কোনো টাকা লাগবে না। রেফারেল লিংক দিয়ে বন্ধু আনলে তুমি পাবে <b>+20 ক্রেডিট</b>।</p>
-
-      <div class="home-logo-grid">
-        <div class="home-logo-card">
-          <div class="home-logo-head">
-            <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF0000"/><path fill="#fff" d="M10 8.5l6 3.5-6 3.5v-7z"/></svg>
-            <span>YouTube</span>
-          </div>
-          <p>Watch time, subs (1x), views (24h cooldown) &amp; likes.</p>
-        </div>
-        <div class="home-logo-card">
-          <div class="home-logo-head">
-            <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1877F2"/><path fill="#fff" d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.2-1.4 1.4-1.4h1.5V4.5c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.2H8v2.8h2.4v7h3.1z"/></svg>
-            <span>Facebook</span>
-          </div>
-          <p>Reels views, page follows (1x) &amp; likes.</p>
-        </div>
-        <div class="home-logo-card">
-          <div class="home-logo-head">
-            <svg width="24" height="24" viewBox="0 0 24 24"><defs><linearGradient id="igLg" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#f58529"/><stop offset="0.5" stop-color="#dd2a7b"/><stop offset="1" stop-color="#8134af"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igLg)"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="2" fill="none"/></svg>
-            <span>Instagram</span>
-          </div>
-          <p>Reel plays, followers (1x) &amp; engagement.</p>
-        </div>
-        <div class="home-logo-card">
-          <div class="home-logo-head">
-            <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0f172a"/><path fill="#22d3ee" d="M16.5 5c.4 1.4 1.4 2.4 2.8 2.8v2.4c-1.1 0-2.1-.4-2.8-1v5.6a4.7 4.7 0 1 1-4.7-4.7c.3 0 .6 0 .9.1v2.5a2.2 2.2 0 1 0 1.4 2.1V5h2.4z"/></svg>
-            <span>TikTok</span>
-          </div>
-          <p>Short-video views &amp; follows.</p>
-        </div>
-        <div class="home-logo-card">
-          <div class="home-logo-head">
-            <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#26A5E4"/><path fill="#fff" d="M18.3 6.4L5.2 11.4c-.9.3-.9.9-.2 1.1l3.3 1 7.7-4.9c.4-.2.7-.1.4.2l-6.2 5.6-.2 3.4c.3 0 .5-.1.7-.3l1.6-1.6 3.4 2.5c.6.3 1.1.2 1.2-.5l2.2-10.3c.2-.9-.3-1.3-1-1z"/></svg>
-            <span>Telegram</span>
-          </div>
-          <p>Channel members &amp; post views.</p>
-        </div>
-      </div>
-
-      <ul class="pitch-list">
-        <li><b>Smart Rules:</b> Watch Time ও Subscribe/Follow একবারই করা যাবে; সাধারণ ভিডিও/ভিউ 24 ঘণ্টা পর আবার আসবে।</li>
-        <li><b>15s Ad Queue:</b> আলাদা সেকশনে 15 সেকেন্ড পূর্ণ হলেই Claim +1 চালু হবে।</li>
-      </ul>
+      <h2 style="margin-top:0;">Grow Together With Zero Ad Spend</h2>
+      <p style="color:var(--muted);">Watch/Subscribe once per user; regular video views reset after 24 hours.</p>
     </div>
 
     <div class="auth-card">
-      <div class="trust-row">
-        <span>⚡ Free Exchange</span>
-        <span>✓ Zero Real Money</span>
-      </div>
-      <h2 id="authHeading" style="text-align:center; margin:0 0 4px;">Welcome Back!</h2>
-      <p id="authSub" style="text-align:center; color:var(--muted); font-size:13px; margin:0 0 16px;">Sign in to BoostSwap</p>
       <div class="seg-toggle">
         <button class="seg-btn" id="segSignup" type="button" onclick="window.setAuthMode('signup')">Sign Up</button>
         <button class="seg-btn active" id="segSignin" type="button" onclick="window.setAuthMode('signin')">Sign In</button>
@@ -329,25 +217,7 @@
       <div id="authError" style="color:var(--danger); font-size:13px; margin-top:10px; text-align:center;"></div>
     </div>
 
-    <div class="home-lower-grid">
-      <div class="feature-box">
-        <h3>1. Invite &amp; Earn +20</h3>
-        <p>তোমার রেফারেল লিংক দিয়ে কেউ একাউন্ট খুললেই তুমি পাবে 20 ক্রেডিট।</p>
-      </div>
-      <div class="feature-box">
-        <h3>2. Separate Ad Queue</h3>
-        <p>অ্যাড দেখার (15s) এবং অ্যাড জমা দেওয়ার জায়গা আলাদা রাখা হয়েছে।</p>
-      </div>
-      <div class="feature-box">
-        <h3>3. Direct Telegram Support</h3>
-        <p>সাহায্যের জন্য <a href="https://t.me/BoostSwap7" target="_blank" style="color:var(--accent);">@BoostSwap7</a>-এ মেসেজ দিন।</p>
-      </div>
-    </div>
-
-    <div class="ad-slot" id="homeNativeBannerSlot">
-      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/4fcf856be426c4203d52f718b36f7913"></script>
-      <div id="container-4fcf856be426c4203d52f718b36f7913"></div>
-    </div>
+    <div class="ad-slot" id="slotHomeNativeBanner"></div>
   </div>
 
   <!-- APP -->
@@ -372,31 +242,27 @@
             <div style="font-size:11px;">CURRENT COINS</div>
             <div style="font-size:22px; font-weight:800;" id="drawerCoins">0</div>
           </div>
-          <button class="btn-light" type="button" style="padding:8px 12px;" onclick="window.navTo('earn')">Earn</button>
+          <button class="btn-light" type="button" style="padding:8px 12px;" onclick="window.navTo('adqueue')">Watch Ads</button>
         </div>
-        <button class="drawer-item" type="button" onclick="window.navTo('dashboard')">🏠 Dashboard</button>
-        <button class="drawer-item" type="button" onclick="window.navTo('promote')">🚀 Create Campaign</button>
-        <button class="drawer-item" type="button" onclick="window.navTo('earn')">🔥 Tasks &amp; Viewer</button>
-        <button class="drawer-item" type="button" onclick="window.navTo('adqueue')">📺 অ্যাড দেখুন (15s)</button>
-        <button class="drawer-item" type="button" onclick="window.navTo('submitad')">➕ অ্যাড জমা দিন</button>
-        <button class="drawer-item" type="button" onclick="window.navTo('invite')">🎁 Invite (+20 Credits)</button>
-        <button class="drawer-item" type="button" onclick="window.navTo('mytasks')">📋 My Campaigns</button>
-        <button class="drawer-item hidden" id="navAdmin" type="button" onclick="window.navTo('admin')">⚙️ Admin Panel</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('dashboard')">Dashboard</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('adqueue')">Watch Ads (15s)</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('submitad')">Submit Ad Campaign</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('mytasks')">My Campaigns</button>
+        <button class="drawer-item hidden" id="navAdmin" type="button" onclick="window.navTo('admin')">Admin Panel</button>
         <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;" />
-        <button class="drawer-item" type="button" style="color:var(--danger);" onclick="window.logout()">🚪 Logout</button>
+        <button class="drawer-item" type="button" style="color:var(--danger);" onclick="window.logout()">Logout</button>
       </aside>
     </div>
 
     <main class="shell">
       <section id="secDashboard">
-        <div class="hero-banner">
-          <h2 style="margin:0 0 6px;">Hi, <span id="heroUsername">Creator</span> 👋</h2>
-          <p style="margin:0; opacity:0.94; font-size:14px;">বন্ধু ইনভাইট করলে +20 ক্রেডিট • Watch/Sub একবারই, ভিডিও 24h পর আবার।</p>
-          <div class="hero-actions">
-            <button class="btn-light" type="button" onclick="window.navTo('earn')">🔥 Tasks &amp; Viewer</button>
-            <button class="btn-glass" type="button" onclick="window.navTo('adqueue')">📺 অ্যাড দেখুন (15s)</button>
-            <button class="btn-glass" type="button" onclick="window.navTo('submitad')">➕ অ্যাড জমা দিন</button>
-            <button class="btn-glass" type="button" onclick="window.navTo('invite')">🎁 Invite (+20)</button>
+        <!-- Two Separate Top Boxes: Watch Ads & Watch Social Videos -->
+        <div class="dual-top-boxes">
+          <div class="watch-box-card">
+            <button class="btn-big-box" type="button" onclick="window.navTo('adqueue')">Watch Ads (15s)</button>
+          </div>
+          <div class="watch-box-card">
+            <button class="btn-big-box" type="button" onclick="document.getElementById('choosePlatformPanel').scrollIntoView({behavior:'smooth'})">Watch Videos &amp; Tasks</button>
           </div>
         </div>
 
@@ -411,13 +277,13 @@
           <div class="stat-box"><div class="stat-val" id="statSpentCoins">0</div><div class="stat-lbl">Coins Spent</div></div>
         </div>
 
-        <!-- Choose Platform Grid with Original Logos -->
+        <!-- Bottom Choose Platform & Campaign Builder -->
         <div class="panel" id="choosePlatformPanel">
           <div class="choose-plat-head">
             <div class="choose-plat-icon">⚡</div>
             <div>
               <h3 style="margin:0; font-size:17px;">Choose Platform</h3>
-              <div style="font-size:12px; color:var(--muted);">লোগোতে ট্যাপ করলে নিচেই ফরম আসবে • ডাবল ট্যাপ বা নিচের বাটন থেকে ওই প্ল্যাটফর্মের কাজ খুলবে</div>
+              <div style="font-size:12px; color:var(--muted);">Select a platform to view tasks below and configure credits/quantity.</div>
             </div>
           </div>
           <div class="choose-plat-grid" id="choosePlatformGrid">
@@ -450,89 +316,14 @@
               <span>Website</span>
             </button>
           </div>
+
+          <div id="inlinePlatformTasks" style="margin-top:16px;"></div>
         </div>
 
-        <div id="inlinePromoteMount"></div>
-
-        <div class="ad-slot" id="banner728Slot">
-          <script>
-            atOptions = {
-              'key' : '8bf984d6456433506bdcc769c8e68d99',
-              'format' : 'iframe',
-              'height' : 90,
-              'width' : 728,
-              'params' : {}
-            };
-          </script>
-          <script data-cfasync="false" src="https://bicea.org/22/8bf984d6456433506bdcc769c8e68d99"></script>
-        </div>
-      </section>
-
-      <!-- Reusable Campaign Form -->
-      <section id="secPromote" class="panel hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <h3 style="margin:0;">Create Campaign — <span id="promoteSelectedLabel">All Platforms</span></h3>
-          <button class="btn-action" type="button" onclick="window.openPlatformEarn(document.getElementById('campPlatform').value)">এই প্ল্যাটফর্মের কাজ দেখো →</button>
-        </div>
-        <label>1. Category / Platform</label>
-        <select id="campPlatform" onchange="window.syncServiceOptions()">
-          <option value="YouTube">YouTube</option>
-          <option value="Facebook">Facebook</option>
-          <option value="Instagram">Instagram</option>
-          <option value="TikTok">TikTok</option>
-          <option value="Telegram">Telegram</option>
-          <option value="Website">Website / Blog</option>
-        </select>
-        <label>2. Service</label>
-        <select id="campService" onchange="window.onServiceChange()"></select>
-        <div id="watchTimeTierBox" class="hidden">
-          <label>Watch Time Duration Tier</label>
-          <select id="campWatchTier" onchange="window.updateChargePreview()">
-            <option value="30s|1">30 sec — 1 Credit / view</option>
-            <option value="1m10s|2">1 min 10 sec — 2 Credits / view</option>
-            <option value="2m|3">2 min — 3 Credits / view</option>
-            <option value="3m30s|5">3 min 30 sec — 5 Credits / view</option>
-            <option value="8m|10">8 min — 10 Credits / view</option>
-            <option value="25m|25">25 min — 25 Credits / view</option>
-            <option value="50m|45">50 min (1h Tier) — 45 Credits / view</option>
-            <option value="60m|50">60 min (1h Full) — 50 Credits / view</option>
-          </select>
-        </div>
-        <label>3. Quantity (Views / Actions)</label>
-        <input type="number" id="campQty" value="100" min="1" oninput="window.updateChargePreview()" />
-        <div class="preview-box">
-          <div><b>Rate:</b> <span id="previewRate">1</span> Credit / action</div>
-          <div><b>Total Charge:</b> <span id="previewCharge">100</span> Coins</div>
-          <div><b>After Fee (<span id="feePctLabel">5</span>%):</b> <span id="previewNet">95</span> Actions</div>
-        </div>
-        <label>4. Link (Optional if using Search by Name)</label>
-        <input type="url" id="campLink" placeholder="https://..." />
-        <label>5. Search Keyword / Channel Name</label>
-        <input type="text" id="campSearchName" placeholder="e.g. Exact YouTube video or page name" />
-        <label>6. Reference Thumbnails (Upload Files OR Paste Image Links)</label>
-        <input type="file" id="campPicFiles" accept="image/*" multiple onchange="window.refreshCampPicPreview()" />
-        <textarea id="campPicUrl" rows="2" placeholder="Optional image links (1 per line or comma-separated)" oninput="window.refreshCampPicPreview()"></textarea>
-        <div id="campPicPreviewGrid" class="thumb-grid"></div>
-        <label>7. Screenshot Proof Required (0–10)</label>
-        <select id="campProofCount">
-          <option value="0">0 (Timer only)</option>
-          <option value="1">1 Screenshot</option>
-          <option value="2">2 Screenshots</option>
-          <option value="3">3 Screenshots</option>
-          <option value="5">5 Screenshots</option>
-          <option value="10">10 Screenshots</option>
-        </select>
-        <label>8. Instructions / Rules</label>
-        <textarea id="campRules" rows="3"></textarea>
-        <button class="btn-success" type="button" style="width:100%;" onclick="window.submitCampaign()">Confirm &amp; Publish</button>
-      </section>
-
-      <!-- Tasks & Viewer (Auto-opens filtered platform) -->
-      <section id="secEarn" class="panel hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-          <h3 style="margin:0;">Available Tasks &amp; Viewer</h3>
-          <select id="filterPlatform" style="width:auto; margin:0;" onchange="window.renderTasks()">
-            <option value="All">All Platforms</option>
+        <div class="panel">
+          <h3 style="margin-top:0;">Create Campaign</h3>
+          <label>Platform</label>
+          <select id="campPlatform" onchange="window.syncServiceOptions()">
             <option value="YouTube">YouTube</option>
             <option value="Facebook">Facebook</option>
             <option value="Instagram">Instagram</option>
@@ -540,57 +331,64 @@
             <option value="Telegram">Telegram</option>
             <option value="Website">Website / Blog</option>
           </select>
+          <label>Service</label>
+          <select id="campService" onchange="window.onServiceChange()"></select>
+          <div id="watchTimeTierBox" class="hidden">
+            <label>Watch Time Tier</label>
+            <select id="campWatchTier" onchange="window.updateChargePreview()">
+              <option value="30s|1">30 sec — 1 Credit / view</option>
+              <option value="1m10s|2">1 min 10 sec — 2 Credits / view</option>
+              <option value="2m|3">2 min — 3 Credits / view</option>
+              <option value="3m30s|5">3 min 30 sec — 5 Credits / view</option>
+              <option value="8m|10">8 min — 10 Credits / view</option>
+              <option value="25m|25">25 min — 25 Credits / view</option>
+              <option value="50m|45">50 min — 45 Credits / view</option>
+              <option value="60m|50">60 min — 50 Credits / view</option>
+            </select>
+          </div>
+          <label>Quantity / Credits (e.g. 10, 100, 5000)</label>
+          <input type="number" id="campQty" value="100" min="1" oninput="window.updateChargePreview()" />
+          <div class="preview-box">
+            <div><b>Rate:</b> <span id="previewRate">1</span></div>
+            <div><b>Total Charge:</b> <span id="previewCharge">100</span></div>
+            <div><b>Fee (<span id="feePctLabel">5</span>%):</b> <span id="previewFee">5</span></div>
+            <div><b>Net Actions:</b> <span id="previewNet">95</span></div>
+          </div>
+          <label>Target Link</label>
+          <input type="url" id="campLink" placeholder="https://..." />
+          <label>Instructions</label>
+          <textarea id="campRules" rows="2"></textarea>
+          <button class="btn-success" type="button" style="width:100%;" onclick="window.submitCampaign()">Publish Campaign</button>
         </div>
-        <div id="tasksContainer">Loading...</div>
+
+        <div class="ad-slot" id="slotDashboard728"></div>
       </section>
 
       <!-- DEDICATED AD WATCH (15s) -->
       <section id="secAdQueue" class="panel hidden">
         <div class="ad-watch-hero">
-          <div class="ad-watch-badge">📺 অ্যাড দেখুন • +1 Coin</div>
-          <h2 style="margin:4px 0 6px; font-size:24px;" id="adSlotLabel">Ad Slot #1</h2>
-          <p style="margin:0; font-size:13.5px; color:var(--muted);">
-            অ্যাড ওপেন করার পর অন্য ওয়েবসাইটে পুরো <b>15 সেকেন্ড</b> থাকতে হবে। 15 সেকেন্ড পার না হওয়া পর্যন্ত ক্লেম বাটন চালু হবে না।
-          </p>
+          <h2 style="margin:0 0 6px;" id="adSlotLabel">Ad Slot #1</h2>
           <div class="ad-countdown-big" id="adCountdownBig">15s</div>
-          <div id="adGuardMsg" style="font-size:12.5px; color:var(--warning); min-height:18px;"></div>
+          <div id="adGuardMsg" style="font-size:13px; color:var(--warning); min-height:18px;"></div>
           <div class="ad-watch-actions">
-            <button class="btn-action" id="btnOpenAdSlot" type="button" onclick="window.openAdSlot()">🔗 অ্যাড ওপেন করুন</button>
-            <button class="btn-success" id="btnClaimAdSlot" type="button" disabled onclick="window.claimAdSlot()">✅ Claim +1</button>
-            <button class="mini-pill" type="button" style="padding:12px 18px; font-size:14px;" onclick="window.nextAdSlot()">Next →</button>
+            <button class="btn-action" id="btnOpenAdSlot" type="button" onclick="window.openAdSlot()">Open Ad</button>
+            <button class="btn-success" id="btnClaimAdSlot" type="button" disabled onclick="window.claimAdSlot()">Claim +1</button>
+            <button class="mini-pill" type="button" style="padding:12px 18px;" onclick="window.nextAdSlot()">Next</button>
           </div>
         </div>
-        <button class="btn-primary" type="button" onclick="window.navTo('submitad')">➕ নিজের অ্যাড লিংক জমা দিন (আলাদা পেজ)</button>
+        <div class="ad-slot" id="slotEarn300"></div>
       </section>
 
-      <!-- SEPARATE AD SUBMISSION SECTION -->
+      <!-- SUBMIT AD CAMPAIGN (WITH CREDITS & 5% FEE) -->
       <section id="secSubmitAd" class="panel hidden">
-        <h3 style="margin-top:0;">➕ নিজের অ্যাড লিংক জমা দিন (সবার জন্য উন্মুক্ত)</h3>
-        <p style="font-size:13px; color:var(--muted); margin-top:0;">তোমার ওয়েবসাইট, ব্লগ বা ডিরেক্ট অ্যাড লিংক এখানে দিলে অ্যাড কিউ-তে যুক্ত হবে।</p>
-        <label>অ্যাড / ওয়েবসাইট শিরোনাম</label>
-        <input type="text" id="userAdTitle" placeholder="যেমন: আমার ভিডিও / ব্লগ লিংক" />
-        <label>অ্যাড / ওয়েবসাইট লিংক (https://)</label>
+        <h3 style="margin-top:0;">Submit Ad Link to Queue</h3>
+        <label>Ad Title</label>
+        <input type="text" id="userAdTitle" placeholder="My Website / Ad" />
+        <label>Ad URL (https://)</label>
         <input type="url" id="userAdLink" placeholder="https://example.com" />
-        <button class="btn-success" type="button" style="width:100%;" onclick="window.submitUserAdLink()">অ্যাড কিউ-তে যোগ করুন</button>
-      </section>
-
-      <!-- INVITE / REFERRAL (+20 CREDITS) -->
-      <section id="secInvite" class="panel hidden">
-        <h3 style="margin-top:0;">🎁 Invite Friends &amp; Earn +20 Credits</h3>
-        <div class="invite-box">
-          <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">
-            তোমার রেফারেল লিংক দিয়ে কেউ একাউন্ট খুললে সাথে সাথে তুমি <b>+20 ক্রেডিট</b> পাবে।
-          </div>
-          <input type="text" id="referralLinkInput" readonly />
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-action" type="button" onclick="window.copyReferralLink()">📋 কপি রেফারেল লিংক</button>
-            <button class="mini-pill" type="button" style="padding:10px 14px;" onclick="window.shareReferralLink()">📤 শেয়ার করুন</button>
-          </div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="statReferralCount">0</div>
-          <div class="stat-lbl">Total Invited Users (+20 each)</div>
-        </div>
+        <label>Credit Budget (e.g. 10, 100, 5000)</label>
+        <input type="number" id="userAdBudget" value="100" min="10" />
+        <button class="btn-success" type="button" style="width:100%;" onclick="window.submitUserAdLink()">Submit Ad (5% Fee Applies)</button>
       </section>
 
       <section id="secMyTasks" class="panel hidden">
@@ -598,56 +396,62 @@
         <div id="myTasksContainer">Loading...</div>
       </section>
 
+      <!-- ADMIN PANEL WITH DYNAMIC AD CODE SLOTS -->
       <section id="secAdmin" class="panel hidden">
-        <h2 style="margin-top:0; color:var(--warning);">⚙️ Admin Panel</h2>
+        <h2 style="margin-top:0; color:var(--warning);">Admin Panel</h2>
         <div class="stats-4">
           <div class="stat-box"><div class="stat-val" id="admUsersCount">0</div><div class="stat-lbl">Users</div></div>
-          <div class="stat-box"><div class="stat-val" id="admFeePool">0</div><div class="stat-lbl">Fee Pool</div></div>
+          <div class="stat-box"><div class="stat-val" id="admFeePool">0</div><div class="stat-lbl">Fee Pool (5%)</div></div>
           <div class="stat-box"><div class="stat-val" id="admAdsCount">0</div><div class="stat-lbl">Ads</div></div>
           <div class="stat-box"><div class="stat-val" id="admTasksCount">0</div><div class="stat-lbl">Campaigns</div></div>
         </div>
+
         <div class="panel" style="background:var(--surface-soft);">
-          <label>Admin Fee (%)</label>
+          <label>Commission Fee (%)</label>
           <input type="number" id="admFeeInput" min="0" max="50" value="5" />
           <label>Telegram Support Link</label>
           <input type="url" id="admTgSupportInput" value="https://t.me/BoostSwap7" />
           <button class="btn-success" type="button" onclick="window.saveAdminConfig()">Save Config</button>
         </div>
+
+        <div class="panel" style="background:var(--surface-soft);">
+          <h3 style="margin-top:0;">Banner Ad Code Slots (Paste Script or HTML)</h3>
+          <label>Home Native Banner Code</label>
+          <textarea id="admHomeBannerCode" rows="3" placeholder="<script ...></script>"></textarea>
+          <label>Dashboard 728x90 Banner Code</label>
+          <textarea id="admDash728Code" rows="3" placeholder="<script ...></script>"></textarea>
+          <label>Earn 300x250 Banner Code</label>
+          <textarea id="admEarn300Code" rows="3" placeholder="<script ...></script>"></textarea>
+          <button class="btn-success" type="button" onclick="window.saveAdminBannerCodes()">Save Banner Codes</button>
+        </div>
+
         <div class="panel" style="background:var(--surface-soft);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3 style="margin:0;">Auto-Rotating Ad Queue Links</h3>
+            <h3 style="margin:0;">Ad Queue Links</h3>
             <button class="btn-action" type="button" onclick="window.addAdRow()">+ Add Link</button>
           </div>
           <div id="admAdsList" style="margin-top:12px;"></div>
           <button class="btn-success" type="button" onclick="window.saveAdminAds()">Save Ad Queue</button>
         </div>
-        <div class="panel" style="background:var(--surface-soft);">
-          <h3 style="margin-top:0;">Grant Coins to User (By Email)</h3>
-          <label>User Email</label>
-          <input type="email" id="grantUserEmail" placeholder="user@example.com" />
-          <label>Coins to Add</label>
-          <input type="number" id="grantCoinAmount" value="100" min="1" />
-          <button class="btn-success" type="button" onclick="window.grantUserCoins()">Add Coins</button>
-        </div>
+
         <div class="panel" style="background:var(--surface-soft); overflow-x:auto;">
           <table><thead><tr><th>Username</th><th>Email</th><th>Coins</th></tr></thead><tbody id="admUsersBody"></tbody></table>
         </div>
       </section>
     </main>
 
-    <a id="supportFab" class="support-fab" href="https://t.me/BoostSwap7" target="_blank">💬 Live Support</a>
+    <a id="supportFab" class="support-fab" href="https://t.me/BoostSwap7" target="_blank">Live Support</a>
   </div>
 
-  <!-- TOP ADMIN LOGIN MODAL -->
+  <!-- ADMIN MODAL -->
   <div id="adminLoginModal" class="modal-bg hidden">
     <div class="modal-box">
       <h3 style="margin-top:0; color:var(--warning);">Admin Login</h3>
-      <p style="font-size:13px; color:var(--muted);">Restricted to authorized admin Gmail only.</p>
       <form onsubmit="event.preventDefault(); window.submitAdminLogin();">
         <label>Admin Gmail</label>
-        <input type="email" id="adminLoginEmail" placeholder="mohammadrakibkhan238@gmail.com" required />
+        <input type="email" id="adminLoginEmail" required />
         <label>Password</label>
-        <input type="password" id="adminLoginPass" placeholder="Password" required />
+        <input type="password" id="adminLoginPass" required />
         <div id="adminLoginError" style="color:var(--danger); font-size:12px; margin-bottom:10px;"></div>
         <div style="display:flex; gap:8px;">
           <button class="btn-success" id="adminLoginBtn" type="submit" style="flex:1;">Verify &amp; Enter</button>
@@ -660,16 +464,10 @@
   <!-- TASK PROOF MODAL -->
   <div id="taskProofModal" class="modal-bg hidden">
     <div class="modal-box">
-      <h3 id="tpTitle" style="margin-top:0;">Submit Task Proof</h3>
+      <h3 id="tpTitle" style="margin-top:0;">Complete Task</h3>
       <p id="tpRules" style="font-size:13px; color:var(--muted); white-space:pre-line;"></p>
-      <div id="tpRefPics" class="thumb-grid"></div>
-      <label id="tpReqLabel">Upload Screenshots OR Paste Screenshot Links</label>
-      <input type="file" id="tpFiles" accept="image/*" multiple onchange="window.refreshProofPreview()" />
-      <textarea id="tpLinks" rows="2" placeholder="Optional screenshot links" oninput="window.refreshProofPreview()"></textarea>
-      <div id="tpPreviewGrid" class="thumb-grid"></div>
-      <div id="tpStatus" style="font-size:12px; color:var(--warning); margin-bottom:10px;"></div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-success" type="button" style="flex:1;" onclick="window.submitTaskProof()">Submit &amp; Claim</button>
+        <button class="btn-success" type="button" style="flex:1;" onclick="window.submitTaskProof()">Claim +1</button>
         <button class="btn-danger" type="button" onclick="window.closeTaskProofModal()">Cancel</button>
       </div>
     </div>
@@ -697,7 +495,6 @@
     measurementId: "G-SDKWHM8WDH"
   };
   const ADMIN_EMAIL = "mohammadrakibkhan238@gmail.com";
-  const REFERRAL_BONUS = 20;
   const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
   const app = initializeApp(firebaseConfig);
@@ -707,42 +504,70 @@
 
   let authMode = "signin";
   let me = null;
-  let cfg = { commission: 5, tgSupport: "https://t.me/BoostSwap7", adminPool: 0, adminAds: [] };
+  let cfg = {
+    commission: 5,
+    tgSupport: "https://t.me/BoostSwap7",
+    adminPool: 0,
+    adminAds: [],
+    bannerHome: "",
+    bannerDash728: "",
+    bannerEarn300: ""
+  };
   let adIndex = 0, adTimerId = null, adReady = false, adStartedAt = 0;
-
-  const pendingRef = new URLSearchParams(window.location.search).get("ref") || "";
+  let activePlatform = "All";
 
   const SERVICE_MAP = {
     YouTube: [
       { label: "Views (1 Credit)", rate: 1 },
-      { label: "Watch Time (Select Tier)", rate: 1, isWatchTime: true },
+      { label: "Watch Time (Tier)", rate: 1, isWatchTime: true },
       { label: "Subscribers (2 Credits)", rate: 2 },
-      { label: "Likes (1 Credit)", rate: 1 },
-      { label: "Comments (1 Credit)", rate: 1 }
+      { label: "Likes (1 Credit)", rate: 1 }
     ],
     Facebook: [
       { label: "Video Views (1 Credit)", rate: 1 },
       { label: "Page Follows (2 Credits)", rate: 2 },
-      { label: "Likes (1 Credit)", rate: 1 },
-      { label: "Comments (1 Credit)", rate: 1 }
+      { label: "Likes (1 Credit)", rate: 1 }
     ],
     Instagram: [
       { label: "Reel Views (1 Credit)", rate: 1 },
       { label: "Followers (2 Credits)", rate: 2 },
-      { label: "Likes (1 Credit)", rate: 1 },
-      { label: "Comments (1 Credit)", rate: 1 }
+      { label: "Likes (1 Credit)", rate: 1 }
     ],
     TikTok: [
       { label: "Video Views (1 Credit)", rate: 1 },
-      { label: "Followers (1 Credit)", rate: 1 },
-      { label: "Likes (1 Credit)", rate: 1 }
+      { label: "Followers (1 Credit)", rate: 1 }
     ],
     Telegram: [
       { label: "Channel Members (1 Credit)", rate: 1 },
       { label: "Post Views (1 Credit)", rate: 1 }
     ],
-    Website: [{ label: "Blog / Website Visit (1 Credit)", rate: 1 }]
+    Website: [{ label: "Website Visit (1 Credit)", rate: 1 }]
   };
+
+  function injectAdHtml(containerId, htmlCode) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = "";
+    if (!htmlCode || !htmlCode.trim()) return;
+    const temp = document.createElement("div");
+    temp.innerHTML = htmlCode;
+    [...temp.childNodes].forEach(node => {
+      if (node.tagName === "SCRIPT") {
+        const s = document.createElement("script");
+        [...node.attributes].forEach(a => s.setAttribute(a.name, a.value));
+        s.textContent = node.textContent;
+        el.appendChild(s);
+      } else {
+        el.appendChild(node.cloneNode(true));
+      }
+    });
+  }
+
+  function applyBannerSlots() {
+    injectAdHtml("slotHomeNativeBanner", cfg.bannerHome);
+    injectAdHtml("slotDashboard728", cfg.bannerDash728);
+    injectAdHtml("slotEarn300", cfg.bannerEarn300);
+  }
 
   window.getUnitCreditRate = () => {
     const sel = document.getElementById("campService");
@@ -757,13 +582,14 @@
     const qty = Math.max(1, parseInt(document.getElementById("campQty")?.value) || 1);
     const rate = window.getUnitCreditRate();
     const totalCharge = qty * rate;
-    const fee = Math.round((qty * (cfg.commission ?? 5)) / 100);
-    const elRate = document.getElementById("previewRate");
-    const elCharge = document.getElementById("previewCharge");
-    const elNet = document.getElementById("previewNet");
-    if (elRate) elRate.innerText = rate;
-    if (elCharge) elCharge.innerText = totalCharge;
-    if (elNet) elNet.innerText = Math.max(1, qty - fee);
+    const feePct = cfg.commission ?? 5;
+    const fee = Math.max(1, Math.round((totalCharge * feePct) / 100));
+    const net = Math.max(1, qty - fee);
+    document.getElementById("previewRate").innerText = rate;
+    document.getElementById("previewCharge").innerText = totalCharge;
+    document.getElementById("feePctLabel").innerText = feePct;
+    document.getElementById("previewFee").innerText = fee;
+    document.getElementById("previewNet").innerText = net;
   };
 
   window.onServiceChange = () => {
@@ -789,25 +615,6 @@
     window.onServiceChange();
   };
 
-  window.selectPlatformTile = (plat) => {
-    document.querySelectorAll("#choosePlatformGrid .cp-tile").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.plat === plat);
-    });
-    const formSec = document.getElementById("secPromote");
-    const mount = document.getElementById("inlinePromoteMount");
-    if (mount && formSec) {
-      mount.appendChild(formSec);
-      formSec.classList.remove("hidden");
-    }
-    const label = document.getElementById("promoteSelectedLabel");
-    if (label) label.innerText = plat === "All" ? "All Platforms" : plat;
-    if (plat !== "All") {
-      document.getElementById("campPlatform").value = plat;
-    }
-    window.syncServiceOptions();
-    formSec?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  };
-
   window.toggleTheme = () => document.body.classList.toggle("dark");
   window.toggleDrawer = (open) => document.getElementById("drawerBackdrop").classList.toggle("hidden", !open);
 
@@ -818,54 +625,17 @@
     document.getElementById("segSignin").classList.toggle("active", !isSignup);
     document.getElementById("signupUsernameBox").classList.toggle("hidden", !isSignup);
     document.getElementById("confirmPassBox").classList.toggle("hidden", !isSignup);
-    document.getElementById("authHeading").innerText = isSignup ? "Create Account" : "Welcome Back!";
     document.getElementById("authSubmitBtn").innerText = isSignup ? "Sign Up" : "Sign In";
     document.getElementById("authError").innerText = "";
   };
-
   window.__authReady = true;
-  (window.__authQueue || []).forEach(([fn, arg]) => {
-    if (fn === "setAuthMode") window.setAuthMode(arg);
-  });
+  (window.__authQueue || []).forEach(([fn, arg]) => { if (fn === "setAuthMode") window.setAuthMode(arg); });
   window.__authQueue = [];
 
-  async function applyReferralBonusIfNew(newUser, isNewAccount) {
-    if (!isNewAccount || !pendingRef || pendingRef === newUser.uid) return;
-    try {
-      const refDoc = doc(db, "users", pendingRef);
-      const refSnap = await getDoc(refDoc);
-      if (!refSnap.exists()) return;
-      await updateDoc(refDoc, {
-        coins: increment(REFERRAL_BONUS),
-        coinsEarned: increment(REFERRAL_BONUS),
-        referralCount: increment(1)
-      });
-      await addDoc(collection(db, "referrals"), {
-        referrerUid: pendingRef,
-        referredUid: newUser.uid,
-        referredEmail: newUser.email,
-        bonus: REFERRAL_BONUS,
-        createdAt: Date.now()
-      });
-    } catch (_) {}
-  }
-
   window.loginGoogle = async () => {
-    const err = document.getElementById("authError");
-    err.innerText = "";
-    try {
-      const cred = await signInWithPopup(auth, googleProvider);
-      const snap = await getDoc(doc(db, "users", cred.user.uid));
-      if (!snap.exists()) {
-        const username = (cred.user.displayName || cred.user.email.split("@")[0] || "Creator").replace(/\s+/g, "_");
-        await setDoc(doc(db, "users", cred.user.uid), {
-          username, email: cred.user.email, coins: 20, coinsEarned: 0, coinsSpent: 0, referralCount: 0, referredBy: pendingRef || ""
-        });
-        await applyReferralBonusIfNew(cred.user, true);
-      }
-    } catch (e) {
-      err.innerText = e?.code ? `${e.code}: ${e.message}` : (e.message || "Google sign-in failed.");
-    }
+    const err = document.getElementById("authError"); err.innerText = "";
+    try { await signInWithPopup(auth, googleProvider); }
+    catch (e) { err.innerText = e.message || "Google sign-in failed."; }
   };
 
   window.submitAuth = async () => {
@@ -874,67 +644,49 @@
     const btn = document.getElementById("authSubmitBtn");
     const err = document.getElementById("authError");
     err.innerText = "";
-    if (!email || !pass) return (err.innerText = "Email and password are required.");
-    const prevText = btn.innerText;
-    btn.disabled = true; btn.innerText = "Please wait...";
+    if (!email || !pass) return (err.innerText = "Email and password required.");
+    btn.disabled = true;
     try {
       if (authMode === "signup") {
         const username = (document.getElementById("regUsername").value.trim() || email.split("@")[0]);
         const confirm = document.getElementById("authConfirmPassword").value;
         if (pass !== confirm) { err.innerText = "Passwords do not match."; return; }
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        await setDoc(doc(db, "users", cred.user.uid), {
-          username, email, coins: 20, coinsEarned: 0, coinsSpent: 0, referralCount: 0, referredBy: pendingRef || ""
-        });
-        await applyReferralBonusIfNew(cred.user, true);
+        await setDoc(doc(db, "users", cred.user.uid), { username, email, coins: 20, coinsEarned: 0, coinsSpent: 0 });
       } else {
         await signInWithEmailAndPassword(auth, email, pass);
       }
     } catch (e) {
-      err.innerText = e?.code ? `${e.code}: ${e.message}` : (e.message || "Sign-in failed.");
+      err.innerText = e.message || "Sign-in failed.";
     } finally {
-      btn.disabled = false; btn.innerText = prevText;
+      btn.disabled = false;
     }
   };
 
-  window.openAdminLoginModal = () => {
-    document.getElementById("adminLoginError").innerText = "";
-    document.getElementById("adminLoginModal").classList.remove("hidden");
-  };
+  window.openAdminLoginModal = () => { document.getElementById("adminLoginError").innerText = ""; document.getElementById("adminLoginModal").classList.remove("hidden"); };
   window.closeAdminLoginModal = () => document.getElementById("adminLoginModal").classList.add("hidden");
-
   window.submitAdminLogin = async () => {
     const email = document.getElementById("adminLoginEmail").value.trim().toLowerCase();
     const pass = document.getElementById("adminLoginPass").value;
-    const btn = document.getElementById("adminLoginBtn");
-    const err = document.getElementById("adminLoginError");
-    err.innerText = "";
-    if (!email || !pass) return (err.innerText = "Admin Gmail and password are required.");
-    if (email !== ADMIN_EMAIL.toLowerCase()) return (err.innerText = "Only authorized admin Gmail is allowed.");
-    btn.disabled = true; btn.innerText = "Verifying...";
+    if (email !== ADMIN_EMAIL.toLowerCase()) return (document.getElementById("adminLoginError").innerText = "Unauthorized admin Gmail.");
     try {
       const cred = await signInWithEmailAndPassword(auth, email, pass);
       window.closeAdminLoginModal();
       await startApp(cred.user);
       await window.navTo("admin");
     } catch (e) {
-      err.innerText = e?.code ? `${e.code}: ${e.message}` : (e.message || "Admin login failed.");
-    } finally {
-      btn.disabled = false; btn.innerText = "Verify & Enter";
+      document.getElementById("adminLoginError").innerText = e.message || "Admin login failed.";
     }
   };
-
   window.logout = async () => { window.toggleDrawer(false); await signOut(auth); };
 
   async function loadConfig() {
     try {
-      const ref = doc(db, "settings", "global");
-      const snap = await getDoc(ref);
+      const snap = await getDoc(doc(db, "settings", "global"));
       if (snap.exists()) cfg = { ...cfg, ...snap.data() };
-      else await setDoc(ref, cfg, { merge: true });
     } catch (_) {}
-    document.getElementById("feePctLabel").innerText = cfg.commission ?? 5;
     document.getElementById("supportFab").href = cfg.tgSupport || "https://t.me/BoostSwap7";
+    applyBannerSlots();
     window.updateChargePreview();
   }
 
@@ -942,20 +694,20 @@
     if (!user) {
       document.getElementById("authView").classList.remove("hidden");
       document.getElementById("appView").classList.add("hidden");
+      await loadConfig();
       return;
     }
     const fallbackName = (user.displayName || user.email.split("@")[0] || "Creator").replace(/\s+/g, "_");
     try {
       const snap = await getDoc(doc(db, "users", user.uid));
-      if (snap.exists() && snap.data().username) {
-        me = { uid: user.uid, ...snap.data() };
-      } else {
-        const data = { username: fallbackName, email: user.email, coins: 20, coinsEarned: 0, coinsSpent: 0, referralCount: 0 };
+      if (snap.exists() && snap.data().username) me = { uid: user.uid, ...snap.data() };
+      else {
+        const data = { username: fallbackName, email: user.email, coins: 20, coinsEarned: 0, coinsSpent: 0 };
         await setDoc(doc(db, "users", user.uid), data, { merge: true });
         me = { uid: user.uid, ...data };
       }
     } catch (_) {
-      me = { uid: user.uid, username: fallbackName, email: user.email, coins: 20, coinsEarned: 0, coinsSpent: 0, referralCount: 0 };
+      me = { uid: user.uid, username: fallbackName, email: user.email, coins: 20, coinsEarned: 0, coinsSpent: 0 };
     }
     await startApp(user);
   });
@@ -965,11 +717,9 @@
     document.getElementById("appView").classList.remove("hidden");
     await loadConfig();
     syncStats();
-    const baseUrl = window.location.origin + window.location.pathname;
-    document.getElementById("referralLinkInput").value = `${baseUrl}?ref=${encodeURIComponent(user.uid)}`;
-    document.getElementById("statReferralCount").innerText = me.referralCount ?? 0;
     document.getElementById("navAdmin").classList.toggle("hidden", user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase());
-    window.navTo("dashboard");
+    await window.navTo("dashboard");
+    await window.selectPlatformTile("All");
   }
 
   function syncStats() {
@@ -978,7 +728,6 @@
     document.getElementById("drawerUsername").innerText = u;
     document.getElementById("drawerEmail").innerText = me.email;
     document.getElementById("drawerCoins").innerText = me.coins ?? 0;
-    document.getElementById("heroUsername").innerText = u;
     document.getElementById("statUsername").innerText = u;
     document.getElementById("statCurrentCoins").innerText = me.coins ?? 0;
     document.getElementById("statEarnedCoins").innerText = me.coinsEarned ?? 0;
@@ -986,88 +735,42 @@
   }
 
   window.copyUsername = () => { navigator.clipboard.writeText(me.username || ""); alert("Copied."); };
-  window.copyReferralLink = () => {
-    const val = document.getElementById("referralLinkInput")?.value || "";
-    navigator.clipboard.writeText(val);
-    alert("রেফারেল লিংক কপি হয়েছে! বন্ধু জয়েন করলে +20 ক্রেডিট পাবে।");
-  };
-  window.shareReferralLink = async () => {
-    const url = document.getElementById("referralLinkInput")?.value || "";
-    if (navigator.share) {
-      await navigator.share({ title: "BoostSwap", text: "Join BoostSwap & earn free coins!", url }).catch(() => {});
-    } else {
-      window.copyReferralLink();
-    }
-  };
 
   window.navTo = async (sec) => {
     window.toggleDrawer(false);
     if (sec === "admin" && auth.currentUser?.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
-    ["secDashboard", "secPromote", "secEarn", "secAdQueue", "secSubmitAd", "secInvite", "secMyTasks", "secAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
-    const map = {
-      dashboard: "secDashboard",
-      promote: "secPromote",
-      earn: "secEarn",
-      adqueue: "secAdQueue",
-      submitad: "secSubmitAd",
-      invite: "secInvite",
-      mytasks: "secMyTasks",
-      admin: "secAdmin"
-    };
-    if (sec === "promote") {
-      const shell = document.querySelector("main.shell");
-      const formSec = document.getElementById("secPromote");
-      if (shell && formSec && formSec.parentElement !== shell) shell.insertBefore(formSec, document.getElementById("secEarn"));
-      document.getElementById("promoteSelectedLabel").innerText = document.getElementById("campPlatform").value;
-    }
+    ["secDashboard", "secAdQueue", "secSubmitAd", "secMyTasks", "secAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    const map = { dashboard: "secDashboard", adqueue: "secAdQueue", submitad: "secSubmitAd", mytasks: "secMyTasks", admin: "secAdmin" };
     document.getElementById(map[sec]).classList.remove("hidden");
-    if (sec === "earn") await window.renderTasks();
+    if (sec === "adqueue") window.updateAdSlotUI();
     if (sec === "mytasks") await window.renderMyTasks();
     if (sec === "admin") await window.renderAdmin();
-    if (sec === "adqueue") window.updateAdSlotUI();
-  };
-
-  function parseImageLinks(raw) {
-    return (raw || "").split(/[\n,]+/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
-  }
-  window._campUploadedPics = []; window._activeProofTask = null; window._tasksCache = {};
-
-  window.refreshCampPicPreview = async () => {
-    const files = [...(document.getElementById("campPicFiles")?.files || [])].slice(0, 5);
-    const links = parseImageLinks(document.getElementById("campPicUrl")?.value || "");
-    const uploaded = await Promise.all(files.map(file => new Promise(resolve => {
-      const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => resolve(""); r.readAsDataURL(file);
-    })));
-    window._campUploadedPics = uploaded.filter(Boolean);
-    const grid = document.getElementById("campPicPreviewGrid"); grid.innerHTML = "";
-    [...window._campUploadedPics, ...links].slice(0, 5).forEach(src => { const img = document.createElement("img"); img.src = src; grid.appendChild(img); });
   };
 
   window.submitCampaign = async () => {
     const qty = Math.max(1, parseInt(document.getElementById("campQty").value) || 0);
     const rate = window.getUnitCreditRate();
     const totalCharge = qty * rate;
-    if ((me.coins ?? 0) < totalCharge) return alert(`Not enough coins. Need ${totalCharge} coins.`);
-    const fee = Math.round((qty * (cfg.commission ?? 5)) / 100);
+    if ((me.coins ?? 0) < totalCharge) return alert(`Insufficient coins. Need ${totalCharge}.`);
+    const feePct = cfg.commission ?? 5;
+    const fee = Math.max(1, Math.round((totalCharge * feePct) / 100));
     const net = Math.max(1, qty - fee);
-    const opt = document.getElementById("campService").options[document.getElementById("campService").selectedIndex];
-    const tierLabel = opt?.dataset?.watchTime === "1" ? ` (${document.getElementById("campWatchTier").value.split("|")[0]})` : "";
-    await window.refreshCampPicPreview();
-    const pics = [...(window._campUploadedPics || []), ...parseImageLinks(document.getElementById("campPicUrl").value || "")].slice(0, 5);
+
     await updateDoc(doc(db, "users", me.uid), { coins: increment(-totalCharge), coinsSpent: increment(totalCharge) });
+    await setDoc(doc(db, "settings", "global"), { adminPool: increment(fee) }, { merge: true });
     await addDoc(collection(db, "tasks"), {
       platform: document.getElementById("campPlatform").value,
-      service: document.getElementById("campService").value + tierLabel,
+      service: document.getElementById("campService").value,
       link: document.getElementById("campLink").value.trim(),
-      searchName: document.getElementById("campSearchName").value.trim(),
-      pics, pic: pics[0] || "",
-      proofCount: parseInt(document.getElementById("campProofCount").value, 10) || 0,
       rules: document.getElementById("campRules").value.trim(),
-      remaining: net, ownerEmail: me.email
+      remaining: net,
+      ownerEmail: me.email
     });
-    window._campUploadedPics = []; document.getElementById("campPicPreviewGrid").innerHTML = "";
     me.coins -= totalCharge; me.coinsSpent = (me.coinsSpent || 0) + totalCharge;
-    syncStats(); alert("Campaign published!"); window.navTo("mytasks");
+    cfg.adminPool = (cfg.adminPool || 0) + fee;
+    syncStats();
+    alert(`Published! ${fee} coins fee collected.`);
+    await window.selectPlatformTile(activePlatform);
   };
 
   function getTaskRuleType(serviceText = "") {
@@ -1077,126 +780,103 @@
     return "24h";
   }
 
-  window.renderTasks = async () => {
-    const filter = document.getElementById("filterPlatform").value;
+  window._tasksCache = {};
+  window._activeProofTask = null;
+
+  window.selectPlatformTile = async (plat) => {
+    activePlatform = plat;
+    document.querySelectorAll("#choosePlatformGrid .cp-tile").forEach(btn => btn.classList.toggle("active", btn.dataset.plat === plat));
+    if (plat !== "All") {
+      document.getElementById("campPlatform").value = plat;
+      window.syncServiceOptions();
+    }
+    const box = document.getElementById("inlinePlatformTasks");
+    box.innerHTML = "<p style='color:var(--muted);'>Loading...</p>";
+
     const snap = await getDocs(collection(db, "tasks"));
     const logSnap = await getDocs(query(collection(db, "taskCompletions"), where("uid", "==", me.uid)));
     const logs = {};
-    logSnap.forEach(d => {
-      const x = d.data();
-      if (!logs[x.taskId] || x.lastAt > logs[x.taskId]) logs[x.taskId] = x.lastAt;
-    });
+    logSnap.forEach(d => { const x = d.data(); if (!logs[x.taskId] || x.lastAt > logs[x.taskId]) logs[x.taskId] = x.lastAt; });
 
-    const box = document.getElementById("tasksContainer"); box.innerHTML = ""; window._tasksCache = {};
     const now = Date.now();
+    const items = [];
     snap.forEach(d => {
-      const t = { id: d.id, ...d.data() }; window._tasksCache[d.id] = t;
-      if (t.remaining <= 0 || (filter !== "All" && t.platform !== filter)) return;
-
+      const t = { id: d.id, ...d.data() };
+      window._tasksCache[d.id] = t;
+      if (t.remaining <= 0) return;
+      if (plat !== "All" && t.platform !== plat) return;
       const rule = getTaskRuleType(t.service);
       const lastAt = logs[d.id] || 0;
       if (rule === "once" && lastAt > 0) return;
       if (rule === "24h" && lastAt > 0 && (now - lastAt) < ONE_DAY_MS) return;
-
-      const refPics = (t.pics && t.pics.length) ? t.pics : (t.pic ? [t.pic] : []);
-      const picsHtml = refPics.map(src => `<img src="${src}" style="width:68px;height:46px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />`).join("");
-      box.innerHTML += `<div class="task-card"><div style="flex:1;min-width:220px;"><b>${t.platform} • ${t.service}</b><div style="font-size:12px;color:var(--muted);">${t.rules || ""}${t.searchName ? ` • Search: <b>${t.searchName}</b>` : ""} • Left: ${t.remaining}${(t.proofCount||0)>0?` • Proof: ${t.proofCount}`:""}</div>${picsHtml?`<div class="thumb-grid" style="margin-top:8px;margin-bottom:0;">${picsHtml}</div>`:""}</div><div style="display:flex;gap:8px;flex-wrap:wrap;">${t.link?`<a class="btn-action" style="text-decoration:none;" href="${t.link}" target="_blank">Open</a>`:""}<button class="btn-success" type="button" onclick="window.openTaskProofModal('${t.id}')">${(t.proofCount||0)>0?`Upload Proof (${t.proofCount})`:"Complete +1"}</button></div></div>`;
+      items.push(t);
     });
-    if (!box.innerHTML) box.innerHTML = "<p style='color:var(--muted);'>এই মুহূর্তে নতুন কোনো কাজ নেই (24h cooldown / once rule সক্রিয়)।</p>";
+
+    if (!items.length) {
+      box.innerHTML = `<p style='color:var(--muted);'>No available tasks for ${plat} right now.</p>`;
+      return;
+    }
+
+    box.innerHTML = items.map(t => `
+      <div class="task-card">
+        <div style="flex:1;min-width:210px;">
+          <b>${t.platform} • ${t.service}</b>
+          <div style="font-size:12px;color:var(--muted);">Left: ${t.remaining} ${t.rules ? "• " + t.rules : ""}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${t.link ? `<a class="btn-action" href="${t.link}" target="_blank">Open</a>` : ""}
+          <button class="btn-success" type="button" onclick="window.openTaskProofModal('${t.id}')">Complete +1</button>
+        </div>
+      </div>
+    `).join("");
   };
 
   window.openTaskProofModal = (taskId) => {
-    const t = window._tasksCache[taskId]; if (!t) return; window._activeProofTask = t;
-    const req = t.proofCount || 0;
+    const t = window._tasksCache[taskId]; if (!t) return;
+    window._activeProofTask = t;
     document.getElementById("tpTitle").innerText = `${t.platform} • ${t.service}`;
-    document.getElementById("tpRules").innerText = (t.rules || "Follow instructions.") + (t.searchName ? `\nSearch Name: ${t.searchName}` : "");
-    document.getElementById("tpReqLabel").innerText = req > 0 ? `Select ${req} Screenshot(s) (max 10)` : "Optional Screenshots (max 10)";
-    document.getElementById("tpStatus").innerText = req > 0 ? `0 / ${req} screenshot(s) provided` : "No mandatory screenshot required.";
-    document.getElementById("tpFiles").value = ""; document.getElementById("tpLinks").value = ""; document.getElementById("tpPreviewGrid").innerHTML = "";
-    const refPics = (t.pics && t.pics.length) ? t.pics : (t.pic ? [t.pic] : []);
-    document.getElementById("tpRefPics").innerHTML = refPics.map(src => `<img src="${src}" />`).join("");
+    document.getElementById("tpRules").innerText = t.rules || "Complete the action and claim your coin.";
     document.getElementById("taskProofModal").classList.remove("hidden");
   };
   window.closeTaskProofModal = () => { window._activeProofTask = null; document.getElementById("taskProofModal").classList.add("hidden"); };
-  window.refreshProofPreview = () => {
-    const files = [...(document.getElementById("tpFiles")?.files || [])];
-    const links = parseImageLinks(document.getElementById("tpLinks")?.value || "");
-    const total = files.length + links.length;
-    const grid = document.getElementById("tpPreviewGrid"); grid.innerHTML = "";
-    files.slice(0, 10).forEach(f => { const img = document.createElement("img"); img.src = URL.createObjectURL(f); grid.appendChild(img); });
-    links.slice(0, Math.max(0, 10 - files.length)).forEach(u => { const img = document.createElement("img"); img.src = u; grid.appendChild(img); });
-    const req = window._activeProofTask?.proofCount || 0;
-    document.getElementById("tpStatus").innerText = req > 0 ? `${Math.min(total, 10)} / ${req} screenshot(s) provided` : `${Math.min(total, 10)} screenshot(s) provided`;
-  };
   window.submitTaskProof = async () => {
     const t = window._activeProofTask; if (!t) return;
-    const total = (document.getElementById("tpFiles").files?.length || 0) + parseImageLinks(document.getElementById("tpLinks").value || "").length;
-    const req = t.proofCount || 0;
-    if (total > 10) return alert("Maximum 10 screenshots allowed.");
-    if (req > 0 && total < req) return alert(`Please provide at least ${req} screenshot(s).`);
     await updateDoc(doc(db, "tasks", t.id), { remaining: increment(-1) });
-    await setDoc(doc(db, "taskCompletions", `${me.uid}_${t.id}`), {
-      uid: me.uid, taskId: t.id, rule: getTaskRuleType(t.service), lastAt: Date.now()
-    }, { merge: true });
+    await setDoc(doc(db, "taskCompletions", `${me.uid}_${t.id}`), { uid: me.uid, taskId: t.id, rule: getTaskRuleType(t.service), lastAt: Date.now() }, { merge: true });
     await updateDoc(doc(db, "users", me.uid), { coins: increment(1), coinsEarned: increment(1) });
     me.coins += 1; me.coinsEarned = (me.coinsEarned || 0) + 1; syncStats();
-    window.closeTaskProofModal(); await window.renderTasks(); alert("+1 Coin!");
-  };
-
-  // Dedicated 15s Ad Watch Queue
-  window.updateAdSlotUI = () => {
-    const ads = cfg.adminAds || [];
-    const total = ads.length;
-    const slotNum = total ? (adIndex % total) + 1 : 0;
-    const current = total ? ads[adIndex % total] : null;
-    document.getElementById("adSlotLabel").innerText = total
-      ? `${current.title || "Ad Slot"} (#${slotNum} / ${total})`
-      : "এখনো কোনো অ্যাড লিংক নেই";
-  };
-
-  window.openAdSlot = () => {
-    const ads = cfg.adminAds || [];
-    if (!ads.length) return alert("কোনো অ্যাড নেই। 'অ্যাড জমা দিন' থেকে লিংক যোগ করো।");
-    const target = ads[adIndex % ads.length].link;
-    window.open(target, "_blank");
-    clearInterval(adTimerId);
-    adReady = false;
-    adStartedAt = Date.now();
-    document.getElementById("btnClaimAdSlot").disabled = true;
-    document.getElementById("adGuardMsg").innerText = "অ্যাড চলছে... 15 সেকেন্ড শেষ না হওয়া পর্যন্ত অপেক্ষা করুন।";
-    const tick = () => {
-      const elapsed = Math.floor((Date.now() - adStartedAt) / 1000);
-      const left = Math.max(0, 15 - elapsed);
-      document.getElementById("adCountdownBig").innerText = `${left}s`;
-      if (left <= 0) {
-        clearInterval(adTimerId);
-        adReady = true;
-        document.getElementById("btnClaimAdSlot").disabled = false;
-        document.getElementById("adGuardMsg").innerText = "✅ 15 সেকেন্ড পূর্ণ হয়েছে! এখন Claim +1 চাপুন।";
-      }
-    };
-    tick();
-    adTimerId = setInterval(tick, 500);
-  };
-
-  window.claimAdSlot = async () => {
-    const elapsed = adStartedAt ? Math.floor((Date.now() - adStartedAt) / 1000) : 0;
-    if (!adReady || elapsed < 15) {
-      document.getElementById("adGuardMsg").innerText = `⚠️ 15 সেকেন্ড পূর্ণ হয়নি (এখনো ${Math.max(1, 15 - elapsed)} সেকেন্ড বাকি)।`;
-      return;
-    }
-    await updateDoc(doc(db, "users", me.uid), { coins: increment(1), coinsEarned: increment(1) });
-    me.coins += 1; me.coinsEarned = (me.coinsEarned || 0) + 1;
-    syncStats();
-    window.nextAdSlot();
+    window.closeTaskProofModal();
+    await window.selectPlatformTile(activePlatform);
     alert("+1 Coin!");
   };
 
+  window.updateAdSlotUI = () => {
+    const ads = cfg.adminAds || [];
+    const total = ads.length;
+    const current = total ? ads[adIndex % total] : null;
+    document.getElementById("adSlotLabel").innerText = total ? `${current.title || "Ad Slot"} (#${(adIndex % total) + 1}/${total})` : "No Ads in Queue";
+  };
+  window.openAdSlot = () => {
+    const ads = cfg.adminAds || [];
+    if (!ads.length) return alert("No ads available yet.");
+    window.open(ads[adIndex % ads.length].link, "_blank");
+    clearInterval(adTimerId); adReady = false; adStartedAt = Date.now();
+    document.getElementById("btnClaimAdSlot").disabled = true;
+    const tick = () => {
+      const left = Math.max(0, 15 - Math.floor((Date.now() - adStartedAt) / 1000));
+      document.getElementById("adCountdownBig").innerText = `${left}s`;
+      if (left <= 0) { clearInterval(adTimerId); adReady = true; document.getElementById("btnClaimAdSlot").disabled = false; document.getElementById("adGuardMsg").innerText = "15s completed. Ready to claim."; }
+    };
+    tick(); adTimerId = setInterval(tick, 500);
+  };
+  window.claimAdSlot = async () => {
+    if (!adReady || (Date.now() - adStartedAt) < 15000) return;
+    await updateDoc(doc(db, "users", me.uid), { coins: increment(1), coinsEarned: increment(1) });
+    me.coins += 1; me.coinsEarned = (me.coinsEarned || 0) + 1; syncStats();
+    window.nextAdSlot(); alert("+1 Coin!");
+  };
   window.nextAdSlot = () => {
-    clearInterval(adTimerId);
-    adReady = false;
-    adStartedAt = 0;
-    adIndex++;
+    clearInterval(adTimerId); adReady = false; adStartedAt = 0; adIndex++;
     document.getElementById("btnClaimAdSlot").disabled = true;
     document.getElementById("adCountdownBig").innerText = "15s";
     document.getElementById("adGuardMsg").innerText = "";
@@ -1206,14 +886,21 @@
   window.submitUserAdLink = async () => {
     const title = (document.getElementById("userAdTitle")?.value || "").trim();
     const link = (document.getElementById("userAdLink")?.value || "").trim();
-    if (!/^https?:\/\//i.test(link)) return alert("সঠিক https:// দিয়ে শুরু হওয়া অ্যাড লিংক দিন।");
-    const entry = { title: title || "User Ad", link, ownerEmail: me?.email || "user" };
-    await setDoc(doc(db, "settings", "global"), { adminAds: arrayUnion(entry) }, { merge: true });
+    const budget = Math.max(10, parseInt(document.getElementById("userAdBudget")?.value) || 10);
+    if (!/^https?:\/\//i.test(link)) return alert("Enter a valid https:// URL.");
+    if ((me.coins ?? 0) < budget) return alert(`Insufficient coins. Need ${budget}.`);
+    const feePct = cfg.commission ?? 5;
+    const fee = Math.max(1, Math.round((budget * feePct) / 100));
+    const entry = { title: title || "User Ad", link, ownerEmail: me.email, budget };
+
+    await updateDoc(doc(db, "users", me.uid), { coins: increment(-budget), coinsSpent: increment(budget) });
+    await setDoc(doc(db, "settings", "global"), { adminPool: increment(fee), adminAds: arrayUnion(entry) }, { merge: true });
     cfg.adminAds = [...(cfg.adminAds || []), entry];
-    document.getElementById("userAdTitle").value = "";
-    document.getElementById("userAdLink").value = "";
-    alert("তোমার অ্যাড লিংক সফলভাবে অ্যাড কিউ-তে যোগ হয়েছে!");
-    window.navTo("adqueue");
+    cfg.adminPool = (cfg.adminPool || 0) + fee;
+    me.coins -= budget; me.coinsSpent = (me.coinsSpent || 0) + budget;
+    syncStats();
+    document.getElementById("userAdTitle").value = ""; document.getElementById("userAdLink").value = "";
+    alert(`Ad submitted! ${fee} coins fee collected.`);
   };
 
   window.renderMyTasks = async () => {
@@ -1225,49 +912,37 @@
   window.renderAdmin = async () => {
     await loadConfig();
     const uSnap = await getDocs(collection(db, "users")); const tSnap = await getDocs(collection(db, "tasks"));
-    document.getElementById("admUsersCount").innerText = uSnap.size; document.getElementById("admFeePool").innerText = cfg.adminPool || 0;
-    document.getElementById("admAdsCount").innerText = (cfg.adminAds || []).length; document.getElementById("admTasksCount").innerText = tSnap.size;
-    document.getElementById("admFeeInput").value = cfg.commission ?? 5; document.getElementById("admTgSupportInput").value = cfg.tgSupport || "https://t.me/BoostSwap7";
+    document.getElementById("admUsersCount").innerText = uSnap.size;
+    document.getElementById("admFeePool").innerText = cfg.adminPool || 0;
+    document.getElementById("admAdsCount").innerText = (cfg.adminAds || []).length;
+    document.getElementById("admTasksCount").innerText = tSnap.size;
+    document.getElementById("admFeeInput").value = cfg.commission ?? 5;
+    document.getElementById("admTgSupportInput").value = cfg.tgSupport || "https://t.me/BoostSwap7";
+    document.getElementById("admHomeBannerCode").value = cfg.bannerHome || "";
+    document.getElementById("admDash728Code").value = cfg.bannerDash728 || "";
+    document.getElementById("admEarn300Code").value = cfg.bannerEarn300 || "";
     const adsBox = document.getElementById("admAdsList"); adsBox.innerHTML = ""; (cfg.adminAds || []).forEach(a => window.addAdRow(a.link));
     const tb = document.getElementById("admUsersBody"); tb.innerHTML = ""; uSnap.forEach(d => { const u = d.data(); tb.innerHTML += `<tr><td>${u.username || "-"}</td><td>${u.email || "-"}</td><td>${u.coins ?? 0}</td></tr>`; });
   };
   window.addAdRow = (link = "") => { const div = document.createElement("div"); div.style.cssText = "display:flex;gap:8px;margin-bottom:8px;"; div.innerHTML = `<input type="url" class="adm-ad-link" value="${link}" placeholder="https://..." style="margin:0;" /><button class="btn-danger" type="button" onclick="this.parentElement.remove()">X</button>`; document.getElementById("admAdsList").appendChild(div); };
-  window.saveAdminAds = async () => { const links = [...document.querySelectorAll(".adm-ad-link")].map(i => ({ link: i.value.trim() })).filter(x => x.link); await setDoc(doc(db, "settings", "global"), { adminAds: links }, { merge: true }); cfg.adminAds = links; document.getElementById("admAdsCount").innerText = links.length; alert("Ad queue saved."); };
-  window.grantUserCoins = async () => {
-    const email = document.getElementById("grantUserEmail").value.trim().toLowerCase(); const amount = parseInt(document.getElementById("grantCoinAmount").value) || 0;
-    if (!email || amount < 1) return alert("Enter valid email and coin amount.");
-    const snap = await getDocs(query(collection(db, "users"), where("email", "==", email)));
-    if (snap.empty) return alert("User not found.");
-    for (const d of snap.docs) { await updateDoc(doc(db, "users", d.id), { coins: increment(amount) }); if (d.id === me.uid) { me.coins += amount; syncStats(); } }
-    alert(`Added ${amount} coins to ${email}.`); await window.renderAdmin();
-  };
+  window.saveAdminAds = async () => { const links = [...document.querySelectorAll(".adm-ad-link")].map(i => ({ link: i.value.trim() })).filter(x => x.link); await setDoc(doc(db, "settings", "global"), { adminAds: links }, { merge: true }); cfg.adminAds = links; alert("Ad queue saved."); };
   window.saveAdminConfig = async () => {
     const commission = parseInt(document.getElementById("admFeeInput").value) || 0;
     const tgSupport = document.getElementById("admTgSupportInput").value.trim() || "https://t.me/BoostSwap7";
     await setDoc(doc(db, "settings", "global"), { commission, tgSupport }, { merge: true });
-    cfg.commission = commission; cfg.tgSupport = tgSupport;
-    document.getElementById("feePctLabel").innerText = commission; document.getElementById("supportFab").href = tgSupport;
+    cfg.commission = commission; cfg.tgSupport = tgSupport; document.getElementById("supportFab").href = tgSupport;
     window.updateChargePreview(); alert("Config saved.");
   };
-  window.openPlatformEarn = async (plat) => { await window.navTo("earn"); document.getElementById("filterPlatform").value = plat; await window.renderTasks(); };
-  window.openPlatformPromote = async (plat) => { await window.navTo("promote"); document.getElementById("campPlatform").value = plat; window.syncServiceOptions(); };
+  window.saveAdminBannerCodes = async () => {
+    const bannerHome = document.getElementById("admHomeBannerCode").value;
+    const bannerDash728 = document.getElementById("admDash728Code").value;
+    const bannerEarn300 = document.getElementById("admEarn300Code").value;
+    await setDoc(doc(db, "settings", "global"), { bannerHome, bannerDash728, bannerEarn300 }, { merge: true });
+    cfg.bannerHome = bannerHome; cfg.bannerDash728 = bannerDash728; cfg.bannerEarn300 = bannerEarn300;
+    applyBannerSlots(); alert("Banner codes saved.");
+  };
 
   window.syncServiceOptions();
-</script>
-<script>
-  let deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault(); deferredPrompt = e;
-    document.getElementById("pwaInstallBanner")?.classList.remove("hidden");
-  });
-  document.getElementById("pwaInstallBtn")?.addEventListener("click", async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
-    document.getElementById("pwaInstallBanner")?.classList.add("hidden");
-  });
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-  }
 </script>
 </body>
 </html>
