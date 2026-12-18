@@ -94,6 +94,46 @@
     .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  
+    .home-section-title { font-size: 18px; font-weight: 800; margin: 22px 0 12px; display: flex; align-items: center; justify-content: space-between; }
+    .platform-showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .plat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .plat-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .plat-head { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .plat-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 0; }
+    .plat-actions { display: flex; gap: 8px; margin-top: auto; }
+    .plat-btn { flex: 1; padding: 8px 10px; border-radius: 12px; border: none; font-weight: 700; font-size: 12px; cursor: pointer; background: var(--surface-soft); color: var(--primary); border: 1px solid var(--border); }
+    .plat-btn.primary { background: var(--primary); color: #fff; border-color: transparent; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+    .guide-badge { display: inline-flex; width: 30px; height: 30px; border-radius: 10px; align-items: center; justify-content: center; background: rgba(79,70,229,0.14); color: var(--primary); font-weight: 800; margin-bottom: 10px; }
+    .rules-strip { background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(16,185,129,0.12)); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+    .rules-strip ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.8; }
+
+  
+    .ad-slot {
+      margin: 18px auto;
+      text-align: center;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .ad-slot-placeholder {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      max-width: 320px;
+      margin: 14px auto;
+    }
+
   </style>
   <meta name="theme-color" content="#4f46e5" />
   <link rel="manifest" href="./manifest.json" />
@@ -162,6 +202,10 @@
       <button class="btn-google" onclick="window.loginGoogle()">Continue with Google</button>
       <div id="authError" style="color:var(--danger); font-size:13px; margin-top:10px; text-align:center;"></div>
     </div>
+      <div class="ad-slot" id="homeNativeBannerSlot">
+        <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/4fcf856be426c4203d52f718b36f7913"></script>
+        <div id="container-4fcf856be426c4203d52f718b36f7913"></div>
+      </div>
   </div>
 
   <!-- APP -->
@@ -233,6 +277,120 @@
             <div class="stat-val" id="statSpentCoins">0</div>
             <div class="stat-lbl">Coins Spent</div>
           </div>
+
+        <div class="home-section-title">
+          <span>Platforms You Can Grow</span>
+          <span style="font-size:12px; color:var(--muted); font-weight:600;">Tap to filter tasks or promote</span>
+        </div>
+
+        <div class="platform-showcase-grid">
+          <div class="plat-card">
+            <div class="plat-head">
+              <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#FF0000"/><path fill="#fff" d="M10 8.5l6 3.5-6 3.5v-7z"/></svg>
+              <span>YouTube</span>
+            </div>
+            <p class="plat-desc">Get video views, watch time, subscribers, likes, and comments using search-by-name or direct links.</p>
+            <div class="plat-actions">
+              <button class="plat-btn primary" onclick="window.openPlatformEarn('YouTube')">Earn</button>
+              <button class="plat-btn" onclick="window.openPlatformPromote('YouTube')">Promote</button>
+            </div>
+          </div>
+
+          <div class="plat-card">
+            <div class="plat-head">
+              <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#1877F2"/><path fill="#fff" d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.2-1.4 1.4-1.4h1.5V4.5c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.2H8v2.8h2.4v7h3.1z"/></svg>
+              <span>Facebook</span>
+            </div>
+            <p class="plat-desc">Boost Reels & video views, page follows, post likes, and community comments with optional proof.</p>
+            <div class="plat-actions">
+              <button class="plat-btn primary" onclick="window.openPlatformEarn('Facebook')">Earn</button>
+              <button class="plat-btn" onclick="window.openPlatformPromote('Facebook')">Promote</button>
+            </div>
+          </div>
+
+          <div class="plat-card">
+            <div class="plat-head">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <defs><linearGradient id="igHomeGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#f58529"/><stop offset="0.5" stop-color="#dd2a7b"/><stop offset="1" stop-color="#8134af"/></linearGradient></defs>
+                <rect width="24" height="24" rx="7" fill="url(#igHomeGrad)"/>
+                <rect x="5.5" y="5.5" width="13" height="13" rx="4" stroke="#fff" stroke-width="2" fill="none"/>
+                <circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="2" fill="none"/>
+              </svg>
+              <span>Instagram</span>
+            </div>
+            <p class="plat-desc">Grow Reel plays, profile followers, likes, and comments through real creator-to-creator exchange.</p>
+            <div class="plat-actions">
+              <button class="plat-btn primary" onclick="window.openPlatformEarn('Instagram')">Earn</button>
+              <button class="plat-btn" onclick="window.openPlatformPromote('Instagram')">Promote</button>
+            </div>
+          </div>
+
+          <div class="plat-card">
+            <div class="plat-head">
+              <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#0f172a"/><path fill="#22d3ee" d="M16.5 5c.4 1.4 1.4 2.4 2.8 2.8v2.4c-1.1 0-2.1-.4-2.8-1v5.6a4.7 4.7 0 1 1-4.7-4.7c.3 0 .6 0 .9.1v2.5a2.2 2.2 0 1 0 1.4 2.1V5h2.4z"/></svg>
+              <span>TikTok</span>
+            </div>
+            <p class="plat-desc">Drive short-video views, account follows, and engagement with simple timer-based tasks.</p>
+            <div class="plat-actions">
+              <button class="plat-btn primary" onclick="window.openPlatformEarn('TikTok')">Earn</button>
+              <button class="plat-btn" onclick="window.openPlatformPromote('TikTok')">Promote</button>
+            </div>
+          </div>
+
+          <div class="plat-card">
+            <div class="plat-head">
+              <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#26A5E4"/><path fill="#fff" d="M18.3 6.4L5.2 11.4c-.9.3-.9.9-.2 1.1l3.3 1 7.7-4.9c.4-.2.7-.1.4.2l-6.2 5.6-.2 3.4c.3 0 .5-.1.7-.3l1.6-1.6 3.4 2.5c.6.3 1.1.2 1.2-.5l2.2-10.3c.2-.9-.3-1.3-1-1z"/></svg>
+              <span>Telegram</span>
+            </div>
+            <p class="plat-desc">Add channel members, post views, and reach support directly through the floating Telegram button.</p>
+            <div class="plat-actions">
+              <button class="plat-btn primary" onclick="window.openPlatformEarn('Telegram')">Earn</button>
+              <button class="plat-btn" onclick="window.openPlatformPromote('Telegram')">Promote</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-section-title">
+          <span>How It Works (3 Simple Steps)</span>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-badge">1</div>
+            <div style="font-weight:800; margin-bottom:6px;">Earn Free Coins</div>
+            <p class="plat-desc">Open <b>Tasks & Viewer</b> or <b>Ad Queue (10s)</b>, visit the link in the native app, wait for the timer, and claim +1 coin.</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-badge">2</div>
+            <div style="font-weight:800; margin-bottom:6px;">Create Your Campaign</div>
+            <p class="plat-desc">Pick platform & service, enter quantity (1 coin = 1 action), add link, optional reference picture, and clear rules.</p>
+          </div>
+          <div class="guide-card">
+            <div class="guide-badge">3</div>
+            <div style="font-weight:800; margin-bottom:6px;">Track & Verify</div>
+            <p class="plat-desc">Watch remaining actions in <b>My Campaigns</b> and turn on screenshot proof whenever you want extra verification.</p>
+          </div>
+        </div>
+
+      <div class="ad-slot" id="banner728Slot">
+        <script>
+          atOptions = {
+            'key' : '8bf984d6456433506bdcc769c8e68d99',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/8bf984d6456433506bdcc769c8e68d99"></script>
+      </div>
+
+                <div class="rules-strip">
+          <div style="font-weight:800; font-size:15px;">💡 Best Practices for Better Results</div>
+          <ul>
+            <li><b>Search-by-Name Rules:</b> Write clear search instructions + attach a reference thumbnail so users find your exact video.</li>
+            <li><b>Sequential Ad Queue:</b> Users step through queued ads with <b>Next</b> and a 10s timer without seeing raw ad lists.</li>
+            <li><b>Zero Real Money:</b> All balances are community coins—never share passwords or pay real money outside.</li>
+          </ul>
         </div>
       </section>
 
@@ -293,11 +451,35 @@
             <option value="Telegram">Telegram</option>
           </select>
         </div>
+              <div class="ad-slot" id="banner300SlotEarn">
+        <script>
+          atOptions = {
+            'key' : '163d936ed69869a787bb392730e0a26f',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/163d936ed69869a787bb392730e0a26f"></script>
+      </div>
         <div id="tasksContainer">Loading...</div>
       </section>
 
       <!-- AD QUEUE (Next-based 10s ad viewer, hides ad identity until opened) -->
       <section id="secAdQueue" class="panel hidden">
+      <div class="ad-slot" id="banner300SlotQueue">
+        <script>
+          atOptions = {
+            'key' : '163d936ed69869a787bb392730e0a26f',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/163d936ed69869a787bb392730e0a26f"></script>
+      </div>
         <h3 style="margin-top:0;">Ad Queue (10s Timer + Next)</h3>
         <p style="color:var(--muted); font-size:13px;">Open the ad slot, wait 10 seconds, claim your coin, and tap Next for the next ad.</p>
         <div class="preview-box">
@@ -782,6 +964,18 @@
     window.updateChargePreview();
     alert("Config saved.");
   };
+
+  window.openPlatformEarn = async (plat) => {
+    await window.navTo('earn');
+    const sel = document.getElementById('filterPlatform');
+    if (sel) { sel.value = plat; await window.renderTasks(); }
+  };
+  window.openPlatformPromote = async (plat) => {
+    await window.navTo('promote');
+    const sel = document.getElementById('campPlatform');
+    if (sel) { sel.value = plat; window.syncServiceOptions(); }
+  };
+
 </script>
 <script>
   let deferredPrompt = null;
