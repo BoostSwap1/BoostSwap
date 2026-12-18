@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoostSwap - ফ্রি সোশ্যাল মিডিয়া এক্সচেঞ্জ</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header {
+      background: var(--card); padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 22px; font-weight: bold; color: #60a5fa; letter-spacing: 0.5px; }
+    .logo span { color: var(--success); }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .coin-badge {
+      background: rgba(245, 158, 11, 0.15); color: #fbbf24;
+      border: 1px solid #f59e0b; padding: 6px 12px; border-radius: 20px; font-weight: bold;
+    }
+    button {
+      cursor: pointer; border: none; border-radius: 8px; padding: 8px 14px;
+      font-weight: 600; transition: 0.2s; color: white; background: var(--primary);
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: #059669; }
+    .btn-danger { background: var(--danger); }
+    .btn-secondary { background: var(--card-light); }
+    .btn-warning { background: var(--warning); color: #0f172a; }
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      border: 1px solid #334155; margin-bottom: 20px;
+    }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { background: var(--card-light); color: var(--text); }
+    .tab-btn.active { background: var(--primary); }
+    .hidden { display: none !important; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: white;
+      margin-top: 6px; margin-bottom: 14px; font-size: 14px;
+    }
+    label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .task-item {
+      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+      padding: 16px; margin-bottom: 12px; display: flex;
+      justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .task-info h4 { margin: 0 0 6px 0; font-size: 16px; }
+    .task-meta { font-size: 12px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+    .tag {
+      background: #1e293b; border: 1px solid #475569; padding: 2px 8px;
+      border-radius: 6px; color: #93c5fd; font-size: 11px;
+    }
+    .ad-box-item {
+      background: #0f172a; padding: 14px; border-radius: 8px;
+      border: 1px dashed #60a5fa; margin-bottom: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td {
+      text-align: left; padding: 10px; border-bottom: 1px solid #334155; font-size: 14px;
+    }
+    th { color: var(--muted); }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;
+    }
+    .stat-card {
+      background: #0f172a; padding: 16px; border-radius: 10px; border: 1px solid #334155; text-align: center;
+    }
+    .stat-card h2 { margin: 6px 0 0 0; color: #60a5fa; }
+    .note { font-size: 13px; color: #fbbf24; background: rgba(245, 158, 11, 0.1); padding: 10px; border-radius: 8px; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Boost<span>Swap</span></div>
+  <div class="nav-right hidden" id="headerUserControls">
+    <div class="coin-badge">💰 <span id="userCoinsDisplay">0</span> কয়েন</div>
+    <button class="btn-warning hidden" id="adminNavBtn" onclick="window.switchTab('admin')">⚙️ Admin Panel</button>
+    <button class="btn-secondary" onclick="window.logoutUser()">লগআউট</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- লগইন ও সাইনআপ সেকশন -->
+  <div class="card" id="authSection" style="max-width: 440px; margin: 50px auto;">
+    <h2 style="margin-top: 0;">BoostSwap-এ লগইন করো</h2>
+    <p style="color: var(--muted); font-size: 14px;">কোনো টাকার লেনদেন নেই। একে অপরের ভিডিও দেখে ও ফলো করে ফ্রি কয়েন আয় করো।</p>
+    <label>তোমার নাম (নতুন অ্যাকাউন্টের জন্য)</label>
+    <input type="text" id="authName" placeholder="যেমন: Rakib Gaming" />
+    <label>ইমেইল আইডি</label>
+    <input type="email" id="authEmail" placeholder="example@gmail.com" />
+    <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+    <input type="password" id="authPassword" placeholder="******" />
+    <div style="display:flex; gap:10px;">
+      <button style="flex:1; padding: 12px;" onclick="window.loginEmail()">লগইন</button>
+      <button class="btn-success" style="flex:1; padding: 12px;" onclick="window.signupEmail()">নতুন অ্যাকাউন্ট</button>
+    </div>
+    <div id="authMsg" style="margin-top:12px; font-size:13px; color:#f87171;"></div>
+  </div>
+
+  <!-- মেইন ড্যাশবোর্ড -->
+  <div id="appSection" class="hidden">
+    <div class="tabs">
+      <button class="tab-btn active" id="btnTabTasks" onclick="window.switchTab('tasks')">🔥 টাস্ক করে কয়েন আয়</button>
+      <button class="tab-btn" id="btnTabAdd" onclick="window.switchTab('add')">➕ নিজের লিংক দাও</button>
+      <button class="tab-btn hidden" id="btnTabAdmin" onclick="window.switchTab('admin')">⚙️ অ্যাডমিন প্যানেল</button>
+    </div>
+
+    <!-- ট্যাব ১: টাস্ক লিস্ট -->
+    <div id="tabTasks" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h3 style="margin:0;">উপলব্ধ টাস্কসমূহ</h3>
+        <span style="font-size:13px; color:var(--muted);">তোমার করা মোট কাজ: <b id="userDoneCount" style="color:white;">0</b></span>
+      </div>
+      <p style="color:var(--muted); font-size:13px;">লিংকে ক্লিক করে অথবা কপি করে আসল অ্যাপে যাও, নির্ধারিত সময় অপেক্ষা করে "Verify & Claim" বাটনে ক্লিক করো।</p>
+      <div id="adminAdBanner" class="hidden note" style="border: 1px solid #f59e0b;"></div>
+      <div id="tasksList"><p style="color:var(--muted);">লোড হচ্ছে...</p></div>
+    </div>
+
+    <!-- ট্যাব ২: নিজের লিংক অ্যাড করা -->
+    <div id="tabAdd" class="card hidden">
+      <h3 style="margin-top:0;">তোমার চ্যানেল বা ভিডিও প্রমোট করো</h3>
+      <div class="note">
+        বর্তমান অ্যাডমিন কমিশন: <b><span id="commissionShow">5</span>%</b>। তুমি <b>100 কয়েন</b> খরচ করলে <b><span id="netActionsShow">95</span>টি</b> অ্যাকশন পাবে।
+      </div>
+
+      <label>প্ল্যাটফর্ম সিলেক্ট করো</label>
+      <select id="newPlatform">
+        <option value="YouTube">YouTube</option>
+        <option value="Facebook">Facebook</option>
+        <option value="Instagram">Instagram</option>
+        <option value="TikTok">TikTok</option>
+        <option value="Telegram">Telegram</option>
+      </select>
+
+      <label>কাজের ধরন</label>
+      <select id="newType">
+        <option value="Subscribe / Follow">Subscribe / Follow</option>
+        <option value="Video View + Like">Video View + Like</option>
+        <option value="View + Like + Comment">View + Like + Comment</option>
+        <option value="Search by Name">Search by Name (নাম দিয়ে সার্চ করে দেখো)</option>
+      </select>
+
+      <label>টাইটেল বা শর্ত (যেমন: "YouTube এ 'Amr Gaming' লিখে সার্চ দিয়ে ৩০ সেকেন্ড দেখো")</label>
+      <input type="text" id="newTitle" placeholder="কাজের বিবরণ বা নাম লেখো" />
+
+      <label>ডাইরেক্ট লিংক (ঐচ্ছিক যদি সার্চ করতে বলো)</label>
+      <input type="url" id="newLink" placeholder="https://..." />
+
+      <label>কত সেকেন্ড দেখতে হবে?</label>
+      <input type="number" id="newSeconds" value="15" min="5" max="300" />
+
+      <label>কয়েন খরচ (প্রতি অ্যাকশনে ১ কয়েন)</label>
+      <input type="number" id="newBudget" value="20" min="5" />
+
+      <label>স্ক্রিনশট প্রুফ লাগবে?</label>
+      <select id="newScreenshot">
+        <option value="no">না, শুধু টাইমার শেষ হলেই হবে</option>
+        <option value="yes">হ্যাঁ, স্ক্রিনশট আপলোড করতে হবে</option>
+      </select>
+
+      <button class="btn-success" onclick="window.addUserTask()">টাস্ক পাবলিশ করো</button>
+    </div>
+
+    <!-- ট্যাব ৩: অ্যাডমিন প্যানেল -->
+    <div id="tabAdmin" class="card hidden">
+      <h2 style="margin-top:0; color:#fbbf24;">⚙️ অ্যাডমিন কন্ট্রোল প্যানেল</h2>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div style="color:var(--muted); font-size:13px;">মোট লগইন ইউজার</div>
+          <h2 id="statTotalUsers">0</h2>
+        </div>
+        <div class="stat-card">
+          <div style="color:var(--muted); font-size:13px;">অ্যাডমিন পুল (সংগৃহীত কয়েন)</div>
+          <h2 id="statAdminPool">0</h2>
+        </div>
+        <div class="stat-card">
+          <div style="color:var(--muted); font-size:13px;">মোট সেট করা অ্যাড</div>
+          <h2 id="statTotalAds">0</h2>
+        </div>
+      </div>
+
+      <!-- সেটিংস -->
+      <div style="background:#0f172a; padding:16px; border-radius:10px; border:1px solid #334155; margin-bottom:20px;">
+        <h3 style="margin-top:0;">১. কমিশন ও অ্যাড দেখানোর নিয়ম</h3>
+        <label>কমিশন পার্সেন্টেজ (%) — যেমন 5 বা 10</label>
+        <input type="number" id="adminCommissionInput" min="0" max="50" value="5" />
+
+        <label>কয়টি টাস্ক পর পর তোমার অ্যাড দেখাবে? (যেমন 5 বা 10)</label>
+        <input type="number" id="adminAdFreqInput" min="1" max="100" value="5" />
+
+        <button class="btn-success" onclick="window.saveAdminSettings()">সেটিংস সেভ করো</button>
+      </div>
+
+      <!-- আনলিমিটেড অ্যাড বসানোর বক্স (+) -->
+      <div style="background:#0f172a; padding:16px; border-radius:10px; border:1px solid #334155; margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0;">২. তোমার অ্যাড / প্রোমো লিংকসমূহ</h3>
+          <button onclick="window.addAdInputField()">➕ নতুন অ্যাড বক্স যোগ করো</button>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-top:0;">প্লাস (+) বাটনে ক্লিক করে সিরিয়ালে যত খুশি তত লিংক অ্যাড করতে পারবে।</p>
+        <div id="adminAdsContainer"></div>
+        <button class="btn-success" style="margin-top:10px;" onclick="window.saveAdminAds()">সব অ্যাড সেভ করো</button>
+      </div>
+
+      <!-- ইউজার তালিকা -->
+      <div style="background:#0f172a; padding:16px; border-radius:10px; border:1px solid #334155; overflow-x:auto;">
+        <h3 style="margin-top:0;">৩. লগইন করা ইউজারদের তালিকা (ID ও ব্যালেন্স)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ইউজার ID</th>
+              <th>নাম</th>
+              <th>ইমেইল</th>
+              <th>কয়েন ব্যালেন্স</th>
+              <th>সম্পন্ন কাজ</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- টাইমার ও ভেরিফিকেশন মডাল -->
+<div id="taskModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.8); display:flex; align-items:center; justify-content:center; z-index:200; padding:16px;">
+  <div class="card" style="max-width:450px; width:100%; margin:0;">
+    <h3 id="modalTitle" style="margin-top:0;">টাস্ক চলছে...</h3>
+    <p id="modalDesc" style="color:var(--muted); font-size:14px;"></p>
+    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+      <button onclick="window.openCurrentTaskLink()">🔗 লিংকে যাও</button>
+      <button class="btn-secondary" onclick="window.copyCurrentTaskLink()">📋 লিংক কপি করো</button>
+    </div>
+    <div style="font-size:18px; font-weight:bold; color:#fbbf24; margin-bottom:14px;">
+      বাকি সময়: <span id="modalTimer">15</span> সেকেন্ড
+    </div>
+    <div id="modalScreenshotBox" class="hidden">
+      <label>স্ক্রিনশট আপলোড করো (বাধ্যতামূলক)</label>
+      <input type="file" id="modalScreenshotFile" accept="image/*" />
+    </div>
+    <div style="display:flex; gap:10px; margin-top:10px;">
+      <button id="modalClaimBtn" class="btn-success" disabled onclick="window.claimTaskReward()">Verify & 1 কয়েন নাও</button>
+      <button class="btn-danger" onclick="window.closeModal()">বাতিল</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
+    collection, getDocs, increment
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCaWPqqter5R5Ynee40NAT6hCioDqk2HN8",
+    authDomain: "boostswap-e00af.firebaseapp.com",
+    projectId: "boostswap-e00af",
+    storageBucket: "boostswap-e00af.firebasestorage.app",
+    messagingSenderId: "857839815096",
+    appId: "1:857839815096:web:be7752f323029101c3a74d",
+    measurementId: "G-SDKWHM8WDH"
+  };
+
+  const ADMIN_EMAIL = "mohammadrakibkhan238@gmail.com";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUserData = null;
+  let globalSettings = { commission: 5, adFrequency: 5, adminPool: 0, adminAds: [] };
+  let activeTask = null;
+  let timerInterval = null;
+
+  async function loadGlobalSettings() {
+    const ref = doc(db, "settings", "global");
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      globalSettings = snap.data();
+    } else {
+      globalSettings = {
+        commission: 5,
+        adFrequency: 5,
+        adminPool: 0,
+        adminAds: [{ title: "BoostSwap Official", link: "https://www.youtube.com/" }]
+      };
+      await setDoc(ref, globalSettings);
+    }
+    document.getElementById("commissionShow").innerText = globalSettings.commission;
+    document.getElementById("netActionsShow").innerText = Math.max(0, 100 - globalSettings.commission);
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("headerUserControls").classList.add("hidden");
+      return;
+    }
+
+    const userRef = doc(db, "users", user.uid);
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      currentUserData = { uid: user.uid, ...snap.data() };
+    } else {
+      const newProfile = {
+        id: "USR-" + Math.floor(10000 + Math.random() * 90000),
+        name: user.email.split("@")[0],
+        email: user.email,
+        coins: 20,
+        tasksDone: 0
+      };
+      await setDoc(userRef, newProfile);
+      currentUserData = { uid: user.uid, ...newProfile };
+    }
+
+    await loadGlobalSettings();
+
+    document.getElementById("authSection").classList.add("hidden");
+    document.getElementById("appSection").classList.remove("hidden");
+    document.getElementById("headerUserControls").classList.remove("hidden");
+    document.getElementById("userCoinsDisplay").innerText = currentUserData.coins;
+    document.getElementById("userDoneCount").innerText = currentUserData.tasksDone;
+
+    if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      document.getElementById("adminNavBtn").classList.remove("hidden");
+      document.getElementById("btnTabAdmin").classList.remove("hidden");
+    } else {
+      document.getElementById("adminNavBtn").classList.add("hidden");
+      document.getElementById("btnTabAdmin").classList.add("hidden");
+    }
+
+    await window.renderTasks();
+  });
+
+  window.loginEmail = async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    const pass = document.getElementById("authPassword").value;
+    const msg = document.getElementById("authMsg");
+    msg.innerText = "";
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (e) {
+      msg.innerText = "লগইন হয়নি: " + e.message;
+    }
+  };
+
+  window.signupEmail = async () => {
+    const name = document.getElementById("authName").value.trim() || "User";
+    const email = document.getElementById("authEmail").value.trim();
+    const pass = document.getElementById("authPassword").value;
+    const msg = document.getElementById("authMsg");
+    msg.innerText = "";
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", cred.user.uid), {
+        id: "USR-" + Math.floor(10000 + Math.random() * 90000),
+        name,
+        email,
+        coins: 20,
+        tasksDone: 0
+      });
+    } catch (e) {
+      msg.innerText = "অ্যাকাউন্ট তৈরি হয়নি: " + e.message;
+    }
+  };
+
+  window.logoutUser = async () => {
+    await signOut(auth);
+  };
+
+  window.switchTab = async (tab) => {
+    ["tabTasks", "tabAdd", "tabAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    ["btnTabTasks", "btnTabAdd", "btnTabAdmin"].forEach(id => document.getElementById(id).classList.remove("active"));
+
+    if (tab === "tasks") {
+      document.getElementById("tabTasks").classList.remove("hidden");
+      document.getElementById("btnTabTasks").classList.add("active");
+      await window.renderTasks();
+    } else if (tab === "add") {
+      document.getElementById("tabAdd").classList.remove("hidden");
+      document.getElementById("btnTabAdd").classList.add("active");
+      await loadGlobalSettings();
+    } else if (tab === "admin") {
+      document.getElementById("tabAdmin").classList.remove("hidden");
+      document.getElementById("btnTabAdmin").classList.add("active");
+      await window.renderAdminPanel();
+    }
+  };
+
+  window.renderTasks = async () => {
+    const list = document.getElementById("tasksList");
+    list.innerHTML = "<p style='color:var(--muted);'>টাস্ক লোড হচ্ছে...</p>";
+
+    const banner = document.getElementById("adminAdBanner");
+    const ads = globalSettings.adminAds || [];
+    if (currentUserData.tasksDone > 0 && currentUserData.tasksDone % (globalSettings.adFrequency || 5) === 0 && ads.length > 0) {
+      const adIndex = (Math.floor(currentUserData.tasksDone / (globalSettings.adFrequency || 5)) - 1) % ads.length;
+      const ad = ads[adIndex];
+      banner.classList.remove("hidden");
+      banner.innerHTML = `⭐ <b>স্পেশাল প্রোমো অ্যাড:</b> ${ad.title} — <a href="${ad.link}" target="_blank" style="color:#60a5fa; text-decoration:underline;">লিংক ওপেন করো</a>`;
+    } else {
+      banner.classList.add("hidden");
+    }
+
+    const snap = await getDocs(collection(db, "tasks"));
+    const available = [];
+    snap.forEach(d => {
+      const data = d.data();
+      if (data.remaining > 0) available.push({ docId: d.id, ...data });
+    });
+
+    list.innerHTML = "";
+    if (available.length === 0) {
+      list.innerHTML = "<p style='color:var(--muted);'>এই মুহূর্তে কোনো টাস্ক নেই। নিজের লিংক অ্যাড করে শুরু করো!</p>";
+      return;
+    }
+
+    available.forEach(t => {
+      const div = document.createElement("div");
+      div.className = "task-item";
+      const safeLink = (t.link || "").replace(/'/g, "");
+      div.innerHTML = `
+        <div class="task-info">
+          <h4>${t.title}</h4>
+          <div class="task-meta">
+            <span class="tag">${t.platform}</span>
+            <span class="tag">${t.type}</span>
+            <span>⏱️ ${t.seconds} সেকেন্ড</span>
+            <span>বাকি: ${t.remaining}</span>
+            ${t.screenshot === "yes" ? "<span style='color:#fbbf24;'>📸 স্ক্রিনশট লাগবে</span>" : ""}
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" onclick="window.copyText('${safeLink}')">কপি</button>
+          <button onclick='window.startTask(${JSON.stringify(t).replace(/'/g, "&apos;")})'>শুরু করো (+1)</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  };
+
+  window.copyText = (text) => {
+    if (!text) return alert("এই টাস্কে কোনো লিংক নেই (নাম দিয়ে সার্চ করো)।");
+    navigator.clipboard.writeText(text);
+    alert("লিংক কপি হয়েছে!");
+  };
+
+  window.startTask = (t) => {
+    activeTask = t;
+    document.getElementById("modalTitle").innerText = t.platform + " - " + t.type;
+    document.getElementById("modalDesc").innerText = t.title;
+    document.getElementById("modalTimer").innerText = t.seconds;
+    document.getElementById("modalClaimBtn").disabled = true;
+
+    const ssBox = document.getElementById("modalScreenshotBox");
+    if (t.screenshot === "yes") ssBox.classList.remove("hidden");
+    else ssBox.classList.add("hidden");
+
+    document.getElementById("taskModal").classList.remove("hidden");
+
+    let left = t.seconds;
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      left--;
+      document.getElementById("modalTimer").innerText = left;
+      if (left <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById("modalClaimBtn").disabled = false;
+      }
+    }, 1000);
+  };
+
+  window.openCurrentTaskLink = () => {
+    if (activeTask && activeTask.link) window.open(activeTask.link, "_blank");
+    else alert("লিংক নেই, টাইটেল অনুযায়ী সার্চ করো!");
+  };
+
+  window.copyCurrentTaskLink = () => {
+    if (activeTask) window.copyText(activeTask.link);
+  };
+
+  window.claimTaskReward = async () => {
+    if (activeTask.screenshot === "yes") {
+      const file = document.getElementById("modalScreenshotFile").files[0];
+      if (!file) return alert("দয়া করে আগে স্ক্রিনশট আপলোড করো!");
+    }
+
+    await updateDoc(doc(db, "users", currentUserData.uid), {
+      coins: increment(1),
+      tasksDone: increment(1)
+    });
+    await updateDoc(doc(db, "tasks", activeTask.docId), {
+      remaining: increment(-1)
+    });
+
+    currentUserData.coins += 1;
+    currentUserData.tasksDone += 1;
+    document.getElementById("userCoinsDisplay").innerText = currentUserData.coins;
+    document.getElementById("userDoneCount").innerText = currentUserData.tasksDone;
+
+    window.closeModal();
+    await window.renderTasks();
+    alert("অভিনন্দন! তুমি ১ কয়েন পেয়েছো।");
+  };
+
+  window.closeModal = () => {
+    clearInterval(timerInterval);
+    document.getElementById("taskModal").classList.add("hidden");
+    document.getElementById("modalScreenshotFile").value = "";
+  };
+
+  window.addUserTask = async () => {
+    const budget = parseInt(document.getElementById("newBudget").value) || 0;
+    const title = document.getElementById("newTitle").value.trim();
+    if (!title) return alert("টাইটেল বা শর্ত লেখো!");
+    if (budget < 5) return alert("কমপক্ষে ৫ কয়েন দাও!");
+    if (currentUserData.coins < budget) return alert("তোমার কাছে পর্যাপ্ত কয়েন নেই!");
+
+    const fee = Math.round((budget * (globalSettings.commission || 5)) / 100);
+    const netActions = budget - fee;
+
+    await updateDoc(doc(db, "users", currentUserData.uid), {
+      coins: increment(-budget)
+    });
+    await updateDoc(doc(db, "settings", "global"), {
+      adminPool: increment(fee)
+    });
+    await addDoc(collection(db, "tasks"), {
+      platform: document.getElementById("newPlatform").value,
+      type: document.getElementById("newType").value,
+      title,
+      link: document.getElementById("newLink").value.trim(),
+      seconds: parseInt(document.getElementById("newSeconds").value) || 15,
+      remaining: netActions,
+      screenshot: document.getElementById("newScreenshot").value,
+      owner: currentUserData.email
+    });
+
+    currentUserData.coins -= budget;
+    globalSettings.adminPool = (globalSettings.adminPool || 0) + fee;
+    document.getElementById("userCoinsDisplay").innerText = currentUserData.coins;
+    alert(`টাস্ক পাবলিশ হয়েছে! ${fee} কয়েন অ্যাডমিন ফি কাটা হয়েছে, তুমি ${netActions}টি অ্যাকশন পাবে।`);
+    await window.switchTab("tasks");
+  };
+
+  // ====== অ্যাডমিন প্যানেল ======
+  window.renderAdminPanel = async () => {
+    await loadGlobalSettings();
+    const usersSnap = await getDocs(collection(db, "users"));
+    document.getElementById("statTotalUsers").innerText = usersSnap.size;
+    document.getElementById("statAdminPool").innerText = globalSettings.adminPool || 0;
+    document.getElementById("statTotalAds").innerText = (globalSettings.adminAds || []).length;
+
+    document.getElementById("adminCommissionInput").value = globalSettings.commission;
+    document.getElementById("adminAdFreqInput").value = globalSettings.adFrequency;
+
+    const adsCont = document.getElementById("adminAdsContainer");
+    adsCont.innerHTML = "";
+    (globalSettings.adminAds || []).forEach(ad => window.appendAdFieldDOM(ad.title, ad.link));
+
+    const tbody = document.getElementById("adminUsersTable");
+    tbody.innerHTML = "";
+    usersSnap.forEach(d => {
+      const u = d.data();
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${u.id || "-"}</td><td>${u.name || "-"}</td><td>${u.email || "-"}</td><td>${u.coins || 0}</td><td>${u.tasksDone || 0}</td>`;
+      tbody.appendChild(tr);
+    });
+  };
+
+  window.appendAdFieldDOM = (title = "", link = "") => {
+    const adsCont = document.getElementById("adminAdsContainer");
+    const div = document.createElement("div");
+    div.className = "ad-box-item";
+    div.innerHTML = `
+      <label>অ্যাড টাইটেল</label>
+      <input type="text" class="ad-title-in" value="${title}" placeholder="যেমন: আমার নতুন ভিডিও দেখো" />
+      <label>অ্যাড লিংক</label>
+      <input type="url" class="ad-link-in" value="${link}" placeholder="https://..." />
+      <button class="btn-danger" style="padding:4px 10px; font-size:12px;" onclick="this.parentElement.remove()">মুছে ফেলো</button>
+    `;
+    adsCont.appendChild(div);
+  };
+
+  window.addAdInputField = () => window.appendAdFieldDOM("", "");
+
+  window.saveAdminAds = async () => {
+    const titles = document.querySelectorAll(".ad-title-in");
+    const links = document.querySelectorAll(".ad-link-in");
+    const newAds = [];
+    titles.forEach((t, i) => {
+      const title = t.value.trim();
+      const link = links[i].value.trim();
+      if (title && link) newAds.push({ title, link });
+    });
+    await updateDoc(doc(db, "settings", "global"), { adminAds: newAds });
+    globalSettings.adminAds = newAds;
+    document.getElementById("statTotalAds").innerText = newAds.length;
+    alert("তোমার সব অ্যাড Firebase-এ সেভ হয়েছে!");
+  };
+
+  window.saveAdminSettings = async () => {
+    const commission = parseInt(document.getElementById("adminCommissionInput").value) || 0;
+    const adFrequency = parseInt(document.getElementById("adminAdFreqInput").value) || 1;
+    await updateDoc(doc(db, "settings", "global"), { commission, adFrequency });
+    globalSettings.commission = commission;
+    globalSettings.adFrequency = adFrequency;
+    document.getElementById("commissionShow").innerText = commission;
+    document.getElementById("netActionsShow").innerText = Math.max(0, 100 - commission);
+    alert("কমিশন ও অ্যাড ফ্রিকোয়েন্সি সেটিংস Firebase-এ সেভ হয়েছে!");
+  };
+</script>
+</body>
+</html>
