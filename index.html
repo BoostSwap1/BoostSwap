@@ -35,7 +35,13 @@
       --shadow: 0 12px 30px rgba(79, 70, 229, 0.12);
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100vh; transition: 0.2s; }
+    body {
+      margin: 0; color: var(--ink); min-height: 100vh; transition: 0.2s;
+      background: radial-gradient(circle at 10% 10%, rgba(99,102,241,0.22), transparent 36%),
+                  radial-gradient(circle at 90% 15%, rgba(6,182,212,0.18), transparent 38%),
+                  radial-gradient(circle at 50% 90%, rgba(236,72,153,0.14), transparent 40%),
+                  var(--bg);
+    }
     .hidden { display: none !important; }
 
     /* PWA Banner */
@@ -70,58 +76,42 @@
       .home-topbar-hero, .home-lower-grid, .auth-wrap .ad-slot { grid-column: 1 / -1; width: 100%; }
     }
     .home-topbar-hero {
-      background: linear-gradient(135deg, #4f46e5, #0ea5e9, #10b981);
-      color: #fff; border-radius: 24px; padding: 24px 26px; box-shadow: var(--shadow);
+      background: linear-gradient(125deg, #4f46e5 0%, #06b6d4 52%, #ec4899 100%);
+      color: #fff; border-radius: 24px; padding: 24px 26px; box-shadow: 0 18px 40px rgba(79,70,229,0.28);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
     }
     .home-topbar-hero h1 { margin: 0 0 6px; font-size: 28px; }
     .home-topbar-hero p { margin: 0; opacity: 0.95; font-size: 14px; }
 
-    .desktop-auth-pitch {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 24px; padding: 26px; box-shadow: var(--shadow);
+    .desktop-auth-pitch, .auth-card, .feature-box, .panel, .stat-box, .plat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow);
     }
+    .desktop-auth-pitch { padding: 26px; }
     .desktop-auth-pitch h2 { margin: 0 0 10px; font-size: 26px; line-height: 1.25; }
     .desktop-auth-pitch p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
-    .pitch-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.9; }
+    .pitch-list { margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.9; }
 
-    .home-logo-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-top: 18px;
-    }
+    .home-logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-top: 18px; }
     .home-logo-card {
-      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 18px;
-      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+      background: linear-gradient(145deg, var(--surface-soft), rgba(99,102,241,0.08));
+      border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
     .home-logo-head { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; }
     .home-logo-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-    .home-lower-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
-    }
-    .feature-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-      padding: 20px; box-shadow: var(--shadow);
-    }
+    .home-lower-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .feature-box { padding: 20px; }
     .feature-box h3 { margin: 0 0 8px; font-size: 16px; }
     .feature-box p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
 
-    .auth-card {
-      position: relative; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 24px; padding: 24px 20px; box-shadow: var(--shadow);
-    }
-    .corner-admin-btn {
-      position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 800;
-      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface-soft); color: var(--muted); cursor: pointer;
-    }
-    .corner-admin-btn:hover { color: var(--warning); border-color: var(--warning); }
+    .auth-card { padding: 24px 20px; }
     .trust-row { display: flex; justify-content: space-between; align-items: center; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px; margin-bottom: 16px; font-size: 12px; font-weight: 700; }
     .seg-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface-soft); padding: 6px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 16px; }
     .seg-btn { padding: 10px; border-radius: 12px; border: none; font-weight: 700; cursor: pointer; background: transparent; color: var(--muted); }
-    .seg-btn.active { background: var(--primary); color: #fff; }
+    .seg-btn.active { background: linear-gradient(125deg, #6366f1, #06b6d4); color: #fff; }
     label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 14px; margin-bottom: 12px; outline: none; }
-    .btn-primary { width: 100%; padding: 12px 16px; border-radius: 14px; border: none; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .btn-primary { width: 100%; padding: 12px 16px; border-radius: 14px; border: none; background: linear-gradient(125deg, #6366f1, #06b6d4, #ec4899); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
     .btn-google { width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
     .btn-light { background: #fff; color: #0f172a; border: none; border-radius: 14px; padding: 12px 16px; font-weight: 700; cursor: pointer; }
     .btn-glass { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 14px; padding: 12px 16px; font-weight: 700; cursor: pointer; }
@@ -136,30 +126,31 @@
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.65); z-index: 200; display: flex; }
     .drawer { width: 290px; max-width: 85vw; height: 100%; background: var(--surface); border-right: 1px solid var(--border); padding: 20px 16px; overflow-y: auto; }
-    .drawer-coin-card { margin: 14px 0; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .drawer-coin-card { margin: 14px 0; padding: 14px; border-radius: 16px; background: linear-gradient(125deg, #4f46e5, #06b6d4, #10b981); color: #fff; display: flex; justify-content: space-between; align-items: center; }
     .drawer-item { width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: none; background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; margin-bottom: 4px; }
-    .drawer-item:hover, .drawer-item.active { background: var(--surface-soft); color: var(--primary); }
+    .drawer-item:hover { background: var(--surface-soft); color: var(--primary); }
 
     .shell { max-width: 1200px; margin: 0 auto; padding: 18px 16px 86px; }
-    .hero-banner { background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; border-radius: 24px; padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .hero-banner { background: linear-gradient(125deg, #4f46e5 0%, #06b6d4 52%, #ec4899 100%); color: #fff; border-radius: 24px; padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
     .hero-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
     .stats-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
     @media (min-width: 720px) { .stats-4 { grid-template-columns: repeat(4, 1fr); } }
-    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); }
+    .stat-box { padding: 16px; }
     .stat-val { font-size: 22px; font-weight: 800; }
     .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .panel { padding: 20px; margin-bottom: 18px; }
     .preview-box { background: var(--surface-soft); border: 1px dashed var(--primary); border-radius: 16px; padding: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .task-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .btn-action { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
     .btn-success { background: var(--success); color: #fff; border: none; border-radius: 12px; padding: 12px 16px; font-weight: 700; cursor: pointer; }
     .btn-danger { background: var(--danger); color: #fff; border: none; border-radius: 12px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
     .mini-pill { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--primary); border: 1px solid var(--border); cursor: pointer; }
+    .thumb-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .thumb-grid img { width: 92px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
 
-    .home-section-title { font-size: 18px; font-weight: 800; margin: 22px 0 12px; display: flex; align-items: center; justify-content: space-between; }
+    .home-section-title { font-size: 18px; font-weight: 800; margin: 22px 0 12px; }
     .platform-showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .plat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+    .plat-card { padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
     .plat-head { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
     .plat-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 0; }
     .plat-actions { display: flex; gap: 8px; margin-top: auto; }
@@ -169,58 +160,15 @@
     .ad-slot { margin: 18px auto; text-align: center; overflow-x: auto; max-width: 100%; }
     .support-fab {
       position: fixed; right: 16px; bottom: 16px; z-index: 140;
-      background: linear-gradient(135deg, #0088cc, #4f46e5); color: #fff;
+      background: linear-gradient(125deg, #0088cc, #6366f1, #ec4899); color: #fff;
       border: none; border-radius: 999px; padding: 12px 18px; font-weight: 800;
-      box-shadow: 0 12px 26px rgba(0,0,0,0.28); cursor: pointer; text-decoration: none;
+      box-shadow: 0 12px 28px rgba(99,102,241,0.4); cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; gap: 8px;
     }
     .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.75); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
-  
-    .thumb-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .thumb-grid img { width: 92px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
-
-  
-    body {
-      background: radial-gradient(circle at 10% 10%, rgba(99,102,241,0.22), transparent 36%),
-                  radial-gradient(circle at 90% 15%, rgba(6,182,212,0.18), transparent 38%),
-                  radial-gradient(circle at 50% 90%, rgba(236,72,153,0.14), transparent 40%),
-                  var(--bg);
-    }
-    .home-topbar-hero, .hero-banner {
-      background: linear-gradient(125deg, #4f46e5 0%, #06b6d4 52%, #ec4899 100%) !important;
-      box-shadow: 0 18px 40px rgba(79,70,229,0.28);
-    }
-    .btn-primary {
-      background: linear-gradient(125deg, #6366f1, #06b6d4, #ec4899) !important;
-      box-shadow: 0 10px 24px rgba(99,102,241,0.35);
-    }
-    .auth-card, .desktop-auth-pitch, .stat-box, .plat-card, .feature-box, .panel {
-      border: 1px solid var(--border);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .stat-box:hover, .plat-card:hover, .feature-box:hover, .home-logo-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 14px 32px rgba(6,182,212,0.2);
-    }
-    .home-logo-card {
-      background: linear-gradient(145deg, var(--surface-soft), rgba(99,102,241,0.08));
-    }
-    .seg-btn.active {
-      background: linear-gradient(125deg, #6366f1, #06b6d4) !important;
-      box-shadow: 0 6px 16px rgba(6,182,212,0.3);
-    }
-    .drawer-coin-card {
-      background: linear-gradient(125deg, #4f46e5, #06b6d4, #10b981) !important;
-    }
-    .support-fab {
-      background: linear-gradient(125deg, #0088cc, #6366f1, #ec4899) !important;
-      box-shadow: 0 12px 28px rgba(99,102,241,0.4) !important;
-    }
-
   </style>
 </head>
 <body>
@@ -246,8 +194,8 @@
         <p>Free creator-to-creator exchange for YouTube, Facebook, Instagram, TikTok &amp; Telegram. Zero real money.</p>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-light" onclick="document.getElementById('authEmail').focus()">Get Started</button>
-        <button class="btn-glass" onclick="window.openAdminLoginModal()">Admin</button>
+        <button class="btn-light" type="button" onclick="document.getElementById('authEmail').focus()">Get Started</button>
+        <button class="btn-glass" type="button" onclick="window.openAdminLoginModal()">Admin</button>
       </div>
     </div>
 
@@ -300,14 +248,13 @@
         </div>
       </div>
 
-      <ul class="pitch-list" style="margin-top:16px;">
+      <ul class="pitch-list">
         <li><b>Watch Time Tiers:</b> 1 Coin = 30s, 2 Coins = 1m 10s, 3 Coins = 2m, scaling up to 1h.</li>
         <li><b>15s Ad Queue:</b> Up to 12 views per owner every 24h with a 2-hour cooldown.</li>
       </ul>
     </div>
 
     <div class="auth-card">
-      <button type="button" class="corner-admin-btn" onclick="window.openAdminLoginModal()">Admin</button>
       <div class="trust-row">
         <span>⚡ Free Exchange</span>
         <span>✓ Zero Real Money</span>
@@ -315,23 +262,25 @@
       <h2 id="authHeading" style="text-align:center; margin:0 0 4px;">Welcome Back!</h2>
       <p id="authSub" style="text-align:center; color:var(--muted); font-size:13px; margin:0 0 16px;">Sign in to BoostSwap</p>
       <div class="seg-toggle">
-        <button class="seg-btn" id="segSignup" onclick="window.setAuthMode('signup')">Sign Up</button>
-        <button class="seg-btn active" id="segSignin" onclick="window.setAuthMode('signin')">Sign In</button>
+        <button class="seg-btn" id="segSignup" type="button" onclick="window.setAuthMode('signup')">Sign Up</button>
+        <button class="seg-btn active" id="segSignin" type="button" onclick="window.setAuthMode('signin')">Sign In</button>
       </div>
-      <div id="signupUsernameBox" class="hidden">
-        <label>Username</label>
-        <input type="text" id="regUsername" placeholder="Choose username" />
-      </div>
-      <label>Email</label>
-      <input type="email" id="authEmail" placeholder="name@example.com" />
-      <label>Password</label>
-      <input type="password" id="authPassword" placeholder="Password (min 6 chars)" />
-      <div id="confirmPassBox" class="hidden">
-        <label>Confirm Password</label>
-        <input type="password" id="authConfirmPassword" placeholder="Confirm password" />
-      </div>
-      <button class="btn-primary" id="authSubmitBtn" onclick="window.submitAuth()">Sign In</button>
-      <button class="btn-google" onclick="window.loginGoogle()">Continue with Google</button>
+      <form id="authForm" onsubmit="event.preventDefault(); window.submitAuth();">
+        <div id="signupUsernameBox" class="hidden">
+          <label>Username</label>
+          <input type="text" id="regUsername" placeholder="Choose username" />
+        </div>
+        <label>Email</label>
+        <input type="email" id="authEmail" placeholder="name@example.com" required />
+        <label>Password</label>
+        <input type="password" id="authPassword" placeholder="Password (min 6 chars)" required />
+        <div id="confirmPassBox" class="hidden">
+          <label>Confirm Password</label>
+          <input type="password" id="authConfirmPassword" placeholder="Confirm password" />
+        </div>
+        <button class="btn-primary" id="authSubmitBtn" type="submit">Sign In</button>
+      </form>
+      <button class="btn-google" type="button" onclick="window.loginGoogle()">Continue with Google</button>
       <div id="authError" style="color:var(--danger); font-size:13px; margin-top:10px; text-align:center;"></div>
     </div>
 
@@ -346,7 +295,7 @@
       </div>
       <div class="feature-box">
         <h3>3. Direct Telegram Support</h3>
-        <p>Need custom coins or help? Message <a href="https://t.me/BoostSwap7" target="_blank">@BoostSwap7</a> directly.</p>
+        <p>Need custom coins or help? Message <a href="https://t.me/BoostSwap7" target="_blank" style="color:var(--accent);">@BoostSwap7</a> directly.</p>
       </div>
     </div>
 
@@ -360,11 +309,11 @@
   <div id="appView" class="hidden">
     <header class="topbar">
       <div class="top-left">
-        <button class="icon-btn" onclick="window.toggleDrawer(true)">☰</button>
+        <button class="icon-btn" type="button" onclick="window.toggleDrawer(true)">☰</button>
         <div class="brand" onclick="window.navTo('dashboard')">Boost<span>Swap</span></div>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
-        <button class="icon-btn" onclick="window.toggleTheme()">🌓</button>
+        <button class="icon-btn" type="button" onclick="window.toggleTheme()">🌓</button>
         <div class="avatar-chip" id="topAvatar">R</div>
       </div>
     </header>
@@ -378,16 +327,16 @@
             <div style="font-size:11px;">CURRENT COINS</div>
             <div style="font-size:22px; font-weight:800;" id="drawerCoins">0</div>
           </div>
-          <button class="btn-light" style="padding:8px 12px;" onclick="window.toggleDrawer(false); window.navTo('earn')">Earn</button>
+          <button class="btn-light" type="button" style="padding:8px 12px;" onclick="window.toggleDrawer(false); window.navTo('earn')">Earn</button>
         </div>
-        <button class="drawer-item" onclick="window.navTo('dashboard')">🏠 Dashboard</button>
-        <button class="drawer-item" onclick="window.navTo('promote')">🚀 Create Campaign</button>
-        <button class="drawer-item" onclick="window.navTo('earn')">🔥 Tasks &amp; Viewer</button>
-        <button class="drawer-item" onclick="window.navTo('adqueue')">📺 Ad Queue (15s)</button>
-        <button class="drawer-item" onclick="window.navTo('mytasks')">📋 My Campaigns</button>
-        <button class="drawer-item hidden" id="navAdmin" onclick="window.navTo('admin')">⚙️ Admin Panel</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('dashboard')">🏠 Dashboard</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('promote')">🚀 Create Campaign</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('earn')">🔥 Tasks &amp; Viewer</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('adqueue')">📺 Ad Queue (15s)</button>
+        <button class="drawer-item" type="button" onclick="window.navTo('mytasks')">📋 My Campaigns</button>
+        <button class="drawer-item hidden" id="navAdmin" type="button" onclick="window.navTo('admin')">⚙️ Admin Panel</button>
         <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;" />
-        <button class="drawer-item" style="color:var(--danger);" onclick="window.logout()">🚪 Logout</button>
+        <button class="drawer-item" type="button" style="color:var(--danger);" onclick="window.logout()">🚪 Logout</button>
       </aside>
     </div>
 
@@ -397,15 +346,15 @@
           <h2 style="margin:0 0 6px;">Hi, <span id="heroUsername">Creator</span> 👋</h2>
           <p style="margin:0; opacity:0.92; font-size:14px;">1 Coin = 1 View/Action. Zero real money.</p>
           <div class="hero-actions">
-            <button class="btn-light" onclick="window.navTo('promote')">🚀 Create Campaign</button>
-            <button class="btn-glass" onclick="window.navTo('earn')">🔥 Tasks &amp; Viewer</button>
-            <button class="btn-glass" onclick="window.navTo('adqueue')">📺 Ad Queue (15s)</button>
+            <button class="btn-light" type="button" onclick="window.navTo('promote')">🚀 Create Campaign</button>
+            <button class="btn-glass" type="button" onclick="window.navTo('earn')">🔥 Tasks &amp; Viewer</button>
+            <button class="btn-glass" type="button" onclick="window.navTo('adqueue')">📺 Ad Queue (15s)</button>
           </div>
         </div>
 
         <div class="stats-4">
           <div class="stat-box">
-            <div style="display:flex; justify-content:space-between; align-items:center;"><span>👤</span><button class="mini-pill" onclick="window.copyUsername()">Copy</button></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;"><span>👤</span><button class="mini-pill" type="button" onclick="window.copyUsername()">Copy</button></div>
             <div class="stat-val" id="statUsername">-</div>
             <div class="stat-lbl">Username</div>
           </div>
@@ -417,58 +366,43 @@
         <div class="home-section-title"><span>Platforms You Can Grow</span></div>
         <div class="platform-showcase-grid">
           <div class="plat-card">
-            <div class="plat-head">
-              <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF0000"/><path fill="#fff" d="M10 8.5l6 3.5-6 3.5v-7z"/></svg>
-              <span>YouTube</span>
-            </div>
+            <div class="plat-head"><span>📺 YouTube</span></div>
             <p class="plat-desc">Views, watch time tiers, 2-coin subs &amp; likes.</p>
             <div class="plat-actions">
-              <button class="plat-btn primary" onclick="window.openPlatformEarn('YouTube')">Earn</button>
-              <button class="plat-btn" onclick="window.openPlatformPromote('YouTube')">Promote</button>
+              <button class="plat-btn primary" type="button" onclick="window.openPlatformEarn('YouTube')">Earn</button>
+              <button class="plat-btn" type="button" onclick="window.openPlatformPromote('YouTube')">Promote</button>
             </div>
           </div>
           <div class="plat-card">
-            <div class="plat-head">
-              <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1877F2"/><path fill="#fff" d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.2-1.4 1.4-1.4h1.5V4.5c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.2H8v2.8h2.4v7h3.1z"/></svg>
-              <span>Facebook</span>
-            </div>
+            <div class="plat-head"><span>👍 Facebook</span></div>
             <p class="plat-desc">Reels views, 2-coin follows &amp; comments.</p>
             <div class="plat-actions">
-              <button class="plat-btn primary" onclick="window.openPlatformEarn('Facebook')">Earn</button>
-              <button class="plat-btn" onclick="window.openPlatformPromote('Facebook')">Promote</button>
+              <button class="plat-btn primary" type="button" onclick="window.openPlatformEarn('Facebook')">Earn</button>
+              <button class="plat-btn" type="button" onclick="window.openPlatformPromote('Facebook')">Promote</button>
             </div>
           </div>
           <div class="plat-card">
-            <div class="plat-head">
-              <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#db2777"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="2" fill="none"/></svg>
-              <span>Instagram</span>
-            </div>
+            <div class="plat-head"><span>📸 Instagram</span></div>
             <p class="plat-desc">Reel plays, 2-coin followers &amp; likes.</p>
             <div class="plat-actions">
-              <button class="plat-btn primary" onclick="window.openPlatformEarn('Instagram')">Earn</button>
-              <button class="plat-btn" onclick="window.openPlatformPromote('Instagram')">Promote</button>
+              <button class="plat-btn primary" type="button" onclick="window.openPlatformEarn('Instagram')">Earn</button>
+              <button class="plat-btn" type="button" onclick="window.openPlatformPromote('Instagram')">Promote</button>
             </div>
           </div>
           <div class="plat-card">
-            <div class="plat-head">
-              <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0f172a"/><path fill="#22d3ee" d="M16.5 5c.4 1.4 1.4 2.4 2.8 2.8v2.4c-1.1 0-2.1-.4-2.8-1v5.6a4.7 4.7 0 1 1-4.7-4.7c.3 0 .6 0 .9.1v2.5a2.2 2.2 0 1 0 1.4 2.1V5h2.4z"/></svg>
-              <span>TikTok</span>
-            </div>
+            <div class="plat-head"><span>🎵 TikTok</span></div>
             <p class="plat-desc">Short-video views &amp; follows.</p>
             <div class="plat-actions">
-              <button class="plat-btn primary" onclick="window.openPlatformEarn('TikTok')">Earn</button>
-              <button class="plat-btn" onclick="window.openPlatformPromote('TikTok')">Promote</button>
+              <button class="plat-btn primary" type="button" onclick="window.openPlatformEarn('TikTok')">Earn</button>
+              <button class="plat-btn" type="button" onclick="window.openPlatformPromote('TikTok')">Promote</button>
             </div>
           </div>
           <div class="plat-card">
-            <div class="plat-head">
-              <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#26A5E4"/><path fill="#fff" d="M18.3 6.4L5.2 11.4c-.9.3-.9.9-.2 1.1l3.3 1 7.7-4.9c.4-.2.7-.1.4.2l-6.2 5.6-.2 3.4c.3 0 .5-.1.7-.3l1.6-1.6 3.4 2.5c.6.3 1.1.2 1.2-.5l2.2-10.3c.2-.9-.3-1.3-1-1z"/></svg>
-              <span>Telegram</span>
-            </div>
+            <div class="plat-head"><span>✈️ Telegram</span></div>
             <p class="plat-desc">Channel members &amp; post views.</p>
             <div class="plat-actions">
-              <button class="plat-btn primary" onclick="window.openPlatformEarn('Telegram')">Earn</button>
-              <button class="plat-btn" onclick="window.openPlatformPromote('Telegram')">Promote</button>
+              <button class="plat-btn primary" type="button" onclick="window.openPlatformEarn('Telegram')">Earn</button>
+              <button class="plat-btn" type="button" onclick="window.openPlatformPromote('Telegram')">Promote</button>
             </div>
           </div>
         </div>
@@ -500,7 +434,6 @@
         </select>
         <label>2. Service</label>
         <select id="campService" onchange="window.onServiceChange()"></select>
-
         <div id="watchTimeTierBox" class="hidden">
           <label>Watch Time Duration Tier</label>
           <select id="campWatchTier" onchange="window.updateChargePreview()">
@@ -514,7 +447,6 @@
             <option value="60m|50">60 min (1h Full) — 50 Credits / view</option>
           </select>
         </div>
-
         <label>3. Quantity (Views / Actions)</label>
         <input type="number" id="campQty" value="100" min="1" oninput="window.updateChargePreview()" />
         <div class="preview-box">
@@ -523,22 +455,14 @@
           <div><b>After Fee (<span id="feePctLabel">5</span>%):</b> <span id="previewNet">95</span> Actions</div>
         </div>
         <label>4. Link (Optional if using Search by Name)</label>
-        <input type="url" id="campLink" placeholder="https://... (leave blank for search-by-name)" />
-        <label>5. Search Keyword / Channel Name (For Recognition)</label>
+        <input type="url" id="campLink" placeholder="https://..." />
+        <label>5. Search Keyword / Channel Name</label>
         <input type="text" id="campSearchName" placeholder="e.g. Exact YouTube video or page name" />
-        <label>6. Reference Thumbnails / Pictures (Upload Files OR Paste Image Links)</label>
-        <div class="preview-box" style="margin-bottom:10px;">
-          <div style="flex:1; min-width:220px;">
-            <div style="font-size:12px; font-weight:800; margin-bottom:4px;">Option A: Upload Files</div>
-            <input type="file" id="campPicFiles" accept="image/*" multiple onchange="window.refreshCampPicPreview()" style="margin-bottom:0;" />
-          </div>
-          <div style="flex:1; min-width:220px;">
-            <div style="font-size:12px; font-weight:800; margin-bottom:4px;">Option B: Image Links (1 per line or comma-separated)</div>
-            <textarea id="campPicUrl" rows="2" placeholder="https://example.com/thumb1.jpg&#10;https://example.com/thumb2.jpg" oninput="window.refreshCampPicPreview()" style="margin-bottom:0;"></textarea>
-          </div>
-        </div>
+        <label>6. Reference Thumbnails (Upload Files OR Paste Image Links)</label>
+        <input type="file" id="campPicFiles" accept="image/*" multiple onchange="window.refreshCampPicPreview()" />
+        <textarea id="campPicUrl" rows="2" placeholder="Optional image links (1 per line or comma-separated)" oninput="window.refreshCampPicPreview()"></textarea>
         <div id="campPicPreviewGrid" class="thumb-grid"></div>
-        <label>7. Screenshot Proof Required (0 = None, 1–10 Screenshots)</label>
+        <label>7. Screenshot Proof Required (0–10)</label>
         <select id="campProofCount">
           <option value="0">0 (Timer only)</option>
           <option value="1">1 Screenshot</option>
@@ -548,8 +472,8 @@
           <option value="10">10 Screenshots</option>
         </select>
         <label>8. Instructions / Rules</label>
-        <textarea id="campRules" rows="3" placeholder="e.g. Search the name, match thumbnails, and upload required screenshots..."></textarea>
-        <button class="btn-success" style="width:100%;" onclick="window.submitCampaign()">Confirm &amp; Publish</button>
+        <textarea id="campRules" rows="3"></textarea>
+        <button class="btn-success" type="button" style="width:100%;" onclick="window.submitCampaign()">Confirm &amp; Publish</button>
       </section>
 
       <section id="secEarn" class="panel hidden">
@@ -588,9 +512,9 @@
             <div style="font-size:13px; color:var(--muted);" id="adTimerText">Timer: 15s • Cooldown: 2h/owner (max 12/day)</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-action" onclick="window.openAdSlot()">Open Ad</button>
-            <button class="btn-success" id="btnClaimAdSlot" disabled onclick="window.claimAdSlot()">Claim +1</button>
-            <button class="mini-pill" style="padding:10px 14px;" onclick="window.nextAdSlot()">Next →</button>
+            <button class="btn-action" type="button" onclick="window.openAdSlot()">Open Ad</button>
+            <button class="btn-success" id="btnClaimAdSlot" type="button" disabled onclick="window.claimAdSlot()">Claim +1</button>
+            <button class="mini-pill" type="button" style="padding:10px 14px;" onclick="window.nextAdSlot()">Next →</button>
           </div>
         </div>
       </section>
@@ -608,34 +532,29 @@
           <div class="stat-box"><div class="stat-val" id="admAdsCount">0</div><div class="stat-lbl">Ads</div></div>
           <div class="stat-box"><div class="stat-val" id="admTasksCount">0</div><div class="stat-lbl">Campaigns</div></div>
         </div>
-
         <div class="panel" style="background:var(--surface-soft);">
-          <h3 style="margin-top:0;">Config &amp; Telegram Live Support</h3>
           <label>Admin Fee (%)</label>
           <input type="number" id="admFeeInput" min="0" max="50" value="5" />
           <label>Telegram Support Link</label>
           <input type="url" id="admTgSupportInput" value="https://t.me/BoostSwap7" />
-          <button class="btn-success" onclick="window.saveAdminConfig()">Save Config</button>
+          <button class="btn-success" type="button" onclick="window.saveAdminConfig()">Save Config</button>
         </div>
-
         <div class="panel" style="background:var(--surface-soft);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <h3 style="margin:0;">Auto-Rotating Ad Queue Links</h3>
-            <button class="btn-action" onclick="window.addAdRow()">+ Add Link</button>
+            <button class="btn-action" type="button" onclick="window.addAdRow()">+ Add Link</button>
           </div>
           <div id="admAdsList" style="margin-top:12px;"></div>
-          <button class="btn-success" onclick="window.saveAdminAds()">Save Ad Queue</button>
+          <button class="btn-success" type="button" onclick="window.saveAdminAds()">Save Ad Queue</button>
         </div>
-
         <div class="panel" style="background:var(--surface-soft);">
           <h3 style="margin-top:0;">Grant Coins to User (By Email)</h3>
           <label>User Email</label>
           <input type="email" id="grantUserEmail" placeholder="user@example.com" />
           <label>Coins to Add</label>
           <input type="number" id="grantCoinAmount" value="100" min="1" />
-          <button class="btn-success" onclick="window.grantUserCoins()">Add Coins</button>
+          <button class="btn-success" type="button" onclick="window.grantUserCoins()">Add Coins</button>
         </div>
-
         <div class="panel" style="background:var(--surface-soft); overflow-x:auto;">
           <table><thead><tr><th>Username</th><th>Email</th><th>Coins</th></tr></thead><tbody id="admUsersBody"></tbody></table>
         </div>
@@ -645,19 +564,39 @@
     <a id="supportFab" class="support-fab" href="https://t.me/BoostSwap7" target="_blank">💬 Live Support</a>
   </div>
 
-  <!-- CORNER ADMIN LOGIN MODAL -->
+  <!-- TOP ADMIN LOGIN MODAL -->
   <div id="adminLoginModal" class="modal-bg hidden">
     <div class="modal-box">
       <h3 style="margin-top:0; color:var(--warning);">Admin Login</h3>
       <p style="font-size:13px; color:var(--muted);">Restricted to authorized admin Gmail only.</p>
-      <label>Admin Gmail</label>
-      <input type="email" id="adminLoginEmail" placeholder="mohammadrakibkhan238@gmail.com" />
-      <label>Password</label>
-      <input type="password" id="adminLoginPass" placeholder="Password" />
-      <div id="adminLoginError" style="color:var(--danger); font-size:12px; margin-bottom:10px;"></div>
+      <form onsubmit="event.preventDefault(); window.submitAdminLogin();">
+        <label>Admin Gmail</label>
+        <input type="email" id="adminLoginEmail" placeholder="mohammadrakibkhan238@gmail.com" required />
+        <label>Password</label>
+        <input type="password" id="adminLoginPass" placeholder="Password" required />
+        <div id="adminLoginError" style="color:var(--danger); font-size:12px; margin-bottom:10px;"></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-success" id="adminLoginBtn" type="submit" style="flex:1;">Verify &amp; Enter</button>
+          <button class="btn-danger" type="button" onclick="window.closeAdminLoginModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TASK PROOF MODAL -->
+  <div id="taskProofModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <h3 id="tpTitle" style="margin-top:0;">Submit Task Proof</h3>
+      <p id="tpRules" style="font-size:13px; color:var(--muted); white-space:pre-line;"></p>
+      <div id="tpRefPics" class="thumb-grid"></div>
+      <label id="tpReqLabel">Upload Screenshots OR Paste Screenshot Links</label>
+      <input type="file" id="tpFiles" accept="image/*" multiple onchange="window.refreshProofPreview()" />
+      <textarea id="tpLinks" rows="2" placeholder="Optional screenshot links" oninput="window.refreshProofPreview()"></textarea>
+      <div id="tpPreviewGrid" class="thumb-grid"></div>
+      <div id="tpStatus" style="font-size:12px; color:var(--warning); margin-bottom:10px;"></div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-success" style="flex:1;" onclick="window.submitAdminLogin()">Verify &amp; Enter</button>
-        <button class="btn-danger" onclick="window.closeAdminLoginModal()">Cancel</button>
+        <button class="btn-success" type="button" style="flex:1;" onclick="window.submitTaskProof()">Submit &amp; Claim</button>
+        <button class="btn-danger" type="button" onclick="window.closeTaskProofModal()">Cancel</button>
       </div>
     </div>
   </div>
@@ -724,9 +663,7 @@
       { label: "Channel Members (1 Credit)", rate: 1 },
       { label: "Post Views (1 Credit)", rate: 1 }
     ],
-    Website: [
-      { label: "Blog / Website Visit (1 Credit)", rate: 1 }
-    ]
+    Website: [{ label: "Blog / Website Visit (1 Credit)", rate: 1 }]
   };
 
   window.syncServiceOptions = () => {
@@ -735,30 +672,19 @@
     sel.innerHTML = "";
     (SERVICE_MAP[plat] || [{ label: "Views (1 Credit)", rate: 1 }]).forEach(item => {
       const o = document.createElement("option");
-      o.value = item.label;
-      o.dataset.rate = String(item.rate);
-      o.dataset.watchTime = item.isWatchTime ? "1" : "0";
-      o.textContent = item.label;
-      sel.appendChild(o);
+      o.value = item.label; o.dataset.rate = String(item.rate); o.dataset.watchTime = item.isWatchTime ? "1" : "0";
+      o.textContent = item.label; sel.appendChild(o);
     });
     window.onServiceChange();
   };
-
   window.onServiceChange = () => {
-    const sel = document.getElementById("campService");
-    const opt = sel.options[sel.selectedIndex];
-    const isWT = opt?.dataset?.watchTime === "1";
-    document.getElementById("watchTimeTierBox").classList.toggle("hidden", !isWT);
+    const opt = document.getElementById("campService").options[document.getElementById("campService").selectedIndex];
+    document.getElementById("watchTimeTierBox").classList.toggle("hidden", opt?.dataset?.watchTime !== "1");
     window.updateChargePreview();
   };
-
   window.getUnitCreditRate = () => {
-    const sel = document.getElementById("campService");
-    const opt = sel.options[sel.selectedIndex];
-    if (opt?.dataset?.watchTime === "1") {
-      const tierVal = document.getElementById("campWatchTier").value || "30s|1";
-      return Math.max(1, parseInt(tierVal.split("|")[1], 10) || 1);
-    }
+    const opt = document.getElementById("campService").options[document.getElementById("campService").selectedIndex];
+    if (opt?.dataset?.watchTime === "1") return Math.max(1, parseInt((document.getElementById("campWatchTier").value || "30s|1").split("|")[1], 10) || 1);
     return Math.max(1, parseInt(opt?.dataset?.rate || "1", 10) || 1);
   };
   window.syncServiceOptions();
@@ -775,29 +701,40 @@
     document.getElementById("confirmPassBox").classList.toggle("hidden", !isSignup);
     document.getElementById("authHeading").innerText = isSignup ? "Create Account" : "Welcome Back!";
     document.getElementById("authSubmitBtn").innerText = isSignup ? "Sign Up" : "Sign In";
+    document.getElementById("authError").innerText = "";
   };
 
   window.loginGoogle = async () => {
+    const err = document.getElementById("authError");
+    err.innerText = "";
     try { await signInWithPopup(auth, googleProvider); }
-    catch (e) { document.getElementById("authError").innerText = e.message; }
+    catch (e) { err.innerText = e?.code ? `${e.code}: ${e.message}` : (e.message || "Google sign-in failed."); }
   };
 
   window.submitAuth = async () => {
     const email = document.getElementById("authEmail").value.trim();
     const pass = document.getElementById("authPassword").value;
+    const btn = document.getElementById("authSubmitBtn");
     const err = document.getElementById("authError");
     err.innerText = "";
+    if (!email || !pass) return (err.innerText = "Email and password are required.");
+    const prevText = btn.innerText;
+    btn.disabled = true; btn.innerText = "Please wait...";
     try {
       if (authMode === "signup") {
         const username = (document.getElementById("regUsername").value.trim() || email.split("@")[0]);
         const confirm = document.getElementById("authConfirmPassword").value;
-        if (pass !== confirm) return (err.innerText = "Passwords do not match.");
+        if (pass !== confirm) { err.innerText = "Passwords do not match."; return; }
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
         await setDoc(doc(db, "users", cred.user.uid), { username, email, coins: 20, coinsEarned: 0, coinsSpent: 0 });
       } else {
         await signInWithEmailAndPassword(auth, email, pass);
       }
-    } catch (e) { err.innerText = e.message; }
+    } catch (e) {
+      err.innerText = e?.code ? `${e.code}: ${e.message}` : (e.message || "Sign-in failed.");
+    } finally {
+      btn.disabled = false; btn.innerText = prevText;
+    }
   };
 
   window.openAdminLoginModal = () => {
@@ -805,28 +742,39 @@
     document.getElementById("adminLoginModal").classList.remove("hidden");
   };
   window.closeAdminLoginModal = () => document.getElementById("adminLoginModal").classList.add("hidden");
+
   window.submitAdminLogin = async () => {
     const email = document.getElementById("adminLoginEmail").value.trim().toLowerCase();
     const pass = document.getElementById("adminLoginPass").value;
+    const btn = document.getElementById("adminLoginBtn");
     const err = document.getElementById("adminLoginError");
+    err.innerText = "";
+    if (!email || !pass) return (err.innerText = "Admin Gmail and password are required.");
     if (email !== ADMIN_EMAIL.toLowerCase()) return (err.innerText = "Only authorized admin Gmail is allowed.");
+    btn.disabled = true; btn.innerText = "Verifying...";
     try {
       const cred = await signInWithEmailAndPassword(auth, email, pass);
       window.closeAdminLoginModal();
       await startApp(cred.user);
       await window.navTo("admin");
-    } catch (e) { err.innerText = e.message; }
+    } catch (e) {
+      err.innerText = e?.code ? `${e.code}: ${e.message}` : (e.message || "Admin login failed.");
+    } finally {
+      btn.disabled = false; btn.innerText = "Verify & Enter";
+    }
   };
 
   window.logout = async () => { window.toggleDrawer(false); await signOut(auth); };
 
   async function loadConfig() {
-    const ref = doc(db, "settings", "global");
-    const snap = await getDoc(ref);
-    if (snap.exists()) cfg = { ...cfg, ...snap.data() };
-    const supportUrl = cfg.tgSupport || "https://t.me/BoostSwap7";
+    try {
+      const ref = doc(db, "settings", "global");
+      const snap = await getDoc(ref);
+      if (snap.exists()) cfg = { ...cfg, ...snap.data() };
+      else await setDoc(ref, cfg, { merge: true });
+    } catch (_) {}
     document.getElementById("feePctLabel").innerText = cfg.commission ?? 5;
-    document.getElementById("supportFab").href = supportUrl;
+    document.getElementById("supportFab").href = cfg.tgSupport || "https://t.me/BoostSwap7";
     window.updateChargePreview();
   }
 
@@ -836,14 +784,18 @@
       document.getElementById("appView").classList.add("hidden");
       return;
     }
-    const snap = await getDoc(doc(db, "users", user.uid));
-    if (snap.exists() && snap.data().username) {
-      me = { uid: user.uid, ...snap.data() };
-    } else {
-      const fallbackName = (user.displayName || user.email.split("@")[0] || "Creator").replace(/\s+/g, "_");
-      const data = { username: fallbackName, email: user.email, coins: 20, coinsEarned: 0, coinsSpent: 0 };
-      await setDoc(doc(db, "users", user.uid), data, { merge: true });
-      me = { uid: user.uid, ...data };
+    const fallbackName = (user.displayName || user.email.split("@")[0] || "Creator").replace(/\s+/g, "_");
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (snap.exists() && snap.data().username) {
+        me = { uid: user.uid, ...snap.data() };
+      } else {
+        const data = { username: fallbackName, email: user.email, coins: 20, coinsEarned: 0, coinsSpent: 0 };
+        await setDoc(doc(db, "users", user.uid), data, { merge: true });
+        me = { uid: user.uid, ...data };
+      }
+    } catch (_) {
+      me = { uid: user.uid, username: fallbackName, email: user.email, coins: 20, coinsEarned: 0, coinsSpent: 0 };
     }
     await startApp(user);
   });
@@ -892,6 +844,22 @@
     document.getElementById("previewNet").innerText = Math.max(1, qty - fee);
   };
 
+  function parseImageLinks(raw) {
+    return (raw || "").split(/[\n,]+/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
+  }
+  window._campUploadedPics = []; window._activeProofTask = null; window._tasksCache = {};
+
+  window.refreshCampPicPreview = async () => {
+    const files = [...(document.getElementById("campPicFiles")?.files || [])].slice(0, 5);
+    const links = parseImageLinks(document.getElementById("campPicUrl")?.value || "");
+    const uploaded = await Promise.all(files.map(file => new Promise(resolve => {
+      const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => resolve(""); r.readAsDataURL(file);
+    })));
+    window._campUploadedPics = uploaded.filter(Boolean);
+    const grid = document.getElementById("campPicPreviewGrid"); grid.innerHTML = "";
+    [...window._campUploadedPics, ...links].slice(0, 5).forEach(src => { const img = document.createElement("img"); img.src = src; grid.appendChild(img); });
+  };
+
   window.submitCampaign = async () => {
     const qty = Math.max(1, parseInt(document.getElementById("campQty").value) || 0);
     const rate = window.getUnitCreditRate();
@@ -899,263 +867,122 @@
     if ((me.coins ?? 0) < totalCharge) return alert(`Not enough coins. Need ${totalCharge} coins.`);
     const fee = Math.round((qty * (cfg.commission ?? 5)) / 100);
     const net = Math.max(1, qty - fee);
-    const sel = document.getElementById("campService");
-    const opt = sel.options[sel.selectedIndex];
-    const isWT = opt?.dataset?.watchTime === "1";
-    const tierLabel = isWT ? ` (${document.getElementById("campWatchTier").value.split("|")[0]})` : "";
-    await updateDoc(doc(db, "users", me.uid), { coins: increment(-totalCharge), coinsSpent: increment(totalCharge) });
+    const opt = document.getElementById("campService").options[document.getElementById("campService").selectedIndex];
+    const tierLabel = opt?.dataset?.watchTime === "1" ? ` (${document.getElementById("campWatchTier").value.split("|")[0]})` : "";
     await window.refreshCampPicPreview();
-    const links = parseImageLinks(document.getElementById("campPicUrl").value || "");
-    const pics = [...(window._campUploadedPics || []), ...links];
-    const proofCount = parseInt(document.getElementById("campProofCount").value, 10) || 0;
-    const searchName = document.getElementById("campSearchName").value.trim();
+    const pics = [...(window._campUploadedPics || []), ...parseImageLinks(document.getElementById("campPicUrl").value || "")].slice(0, 5);
+    await updateDoc(doc(db, "users", me.uid), { coins: increment(-totalCharge), coinsSpent: increment(totalCharge) });
     await addDoc(collection(db, "tasks"), {
       platform: document.getElementById("campPlatform").value,
       service: document.getElementById("campService").value + tierLabel,
       link: document.getElementById("campLink").value.trim(),
-      searchName,
-      pics: pics.slice(0, 5),
-      pic: pics[0] || "",
-      proofCount,
+      searchName: document.getElementById("campSearchName").value.trim(),
+      pics, pic: pics[0] || "",
+      proofCount: parseInt(document.getElementById("campProofCount").value, 10) || 0,
       rules: document.getElementById("campRules").value.trim(),
-      remaining: net,
-      ownerEmail: me.email
+      remaining: net, ownerEmail: me.email
     });
-    window._campUploadedPics = [];
-    document.getElementById("campPicPreviewGrid").innerHTML = "";
-    const spentNow = window.getUnitCreditRate() * Math.max(1, parseInt(document.getElementById('campQty').value) || 0); me.coins -= spentNow; me.coinsSpent = (me.coinsSpent || 0) + spentNow;
-    syncStats();
-    alert("Campaign published!");
-    window.navTo("mytasks");
-  };
-
-  window._campUploadedPics = [];
-  window._activeProofTask = null;
-  window._tasksCache = {};
-
-  function parseImageLinks(raw) {
-    return (raw || "")
-      .split(/[\n,]+/)
-      .map(s => s.trim())
-      .filter(s => /^https?:\/\//i.test(s));
-  }
-
-  window.refreshCampPicPreview = async () => {
-    const input = document.getElementById("campPicFiles");
-    const files = [...(input?.files || [])].slice(0, 5);
-    const links = parseImageLinks(document.getElementById("campPicUrl")?.value || "");
-    const uploaded = await Promise.all(files.map(file => new Promise(resolve => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => resolve("");
-      reader.readAsDataURL(file);
-    })));
-    window._campUploadedPics = uploaded.filter(Boolean);
-    const combined = [...window._campUploadedPics, ...links].slice(0, 5);
-    const grid = document.getElementById("campPicPreviewGrid");
-    grid.innerHTML = "";
-    combined.forEach(src => {
-      const img = document.createElement("img");
-      img.src = src;
-      grid.appendChild(img);
-    });
+    window._campUploadedPics = []; document.getElementById("campPicPreviewGrid").innerHTML = "";
+    me.coins -= totalCharge; me.coinsSpent = (me.coinsSpent || 0) + totalCharge;
+    syncStats(); alert("Campaign published!"); window.navTo("mytasks");
   };
 
   window.renderTasks = async () => {
     const filter = document.getElementById("filterPlatform").value;
     const snap = await getDocs(collection(db, "tasks"));
-    const box = document.getElementById("tasksContainer");
-    box.innerHTML = "";
-    window._tasksCache = {};
+    const box = document.getElementById("tasksContainer"); box.innerHTML = ""; window._tasksCache = {};
     snap.forEach(d => {
-      const t = { id: d.id, ...d.data() };
-      window._tasksCache[d.id] = t;
+      const t = { id: d.id, ...d.data() }; window._tasksCache[d.id] = t;
       if (t.remaining > 0 && (filter === "All" || t.platform === filter)) {
         const refPics = (t.pics && t.pics.length) ? t.pics : (t.pic ? [t.pic] : []);
         const picsHtml = refPics.map(src => `<img src="${src}" style="width:68px;height:46px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />`).join("");
-        const proofBadge = (t.proofCount || 0) > 0 ? ` • Proof: ${t.proofCount} screenshot(s)` : "";
-        const searchBadge = t.searchName ? ` • Search: <b>${t.searchName}</b>` : "";
-        box.innerHTML += `
-          <div class="task-card">
-            <div style="flex:1; min-width:220px;">
-              <b>${t.platform} • ${t.service}</b>
-              <div style="font-size:12px;color:var(--muted);">${t.rules || ""}${searchBadge} • Left: ${t.remaining}${proofBadge}</div>
-              ${picsHtml ? `<div class="thumb-grid" style="margin-top:8px;margin-bottom:0;">${picsHtml}</div>` : ""}
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              ${t.link ? `<a class="btn-action" style="text-decoration:none;" href="${t.link}" target="_blank">Open</a>` : ""}
-              <button class="btn-success" onclick="window.openTaskProofModal('${t.id}')">${(t.proofCount || 0) > 0 ? `Upload Proof (${t.proofCount})` : "Complete +1"}</button>
-            </div>
-          </div>`;
+        box.innerHTML += `<div class="task-card"><div style="flex:1;min-width:220px;"><b>${t.platform} • ${t.service}</b><div style="font-size:12px;color:var(--muted);">${t.rules || ""}${t.searchName ? ` • Search: <b>${t.searchName}</b>` : ""} • Left: ${t.remaining}${(t.proofCount||0)>0?` • Proof: ${t.proofCount}`:""}</div>${picsHtml?`<div class="thumb-grid" style="margin-top:8px;margin-bottom:0;">${picsHtml}</div>`:""}</div><div style="display:flex;gap:8px;flex-wrap:wrap;">${t.link?`<a class="btn-action" style="text-decoration:none;" href="${t.link}" target="_blank">Open</a>`:""}<button class="btn-success" type="button" onclick="window.openTaskProofModal('${t.id}')">${(t.proofCount||0)>0?`Upload Proof (${t.proofCount})`:"Complete +1"}</button></div></div>`;
       }
     });
     if (!box.innerHTML) box.innerHTML = "<p style='color:var(--muted);'>No tasks found.</p>";
   };
 
   window.openTaskProofModal = (taskId) => {
-    const t = window._tasksCache[taskId];
-    if (!t) return;
-    window._activeProofTask = t;
+    const t = window._tasksCache[taskId]; if (!t) return; window._activeProofTask = t;
     const req = t.proofCount || 0;
     document.getElementById("tpTitle").innerText = `${t.platform} • ${t.service}`;
     document.getElementById("tpRules").innerText = (t.rules || "Follow instructions.") + (t.searchName ? `\nSearch Name: ${t.searchName}` : "");
     document.getElementById("tpReqLabel").innerText = req > 0 ? `Select ${req} Screenshot(s) (max 10)` : "Optional Screenshots (max 10)";
-    document.getElementById("tpStatus").innerText = req > 0 ? `0 / ${req} screenshot(s) selected` : "No mandatory screenshot required.";
-    document.getElementById("tpFiles").value = ""; document.getElementById("tpLinks").value = "";
-    document.getElementById("tpPreviewGrid").innerHTML = "";
-    const refBox = document.getElementById("tpRefPics");
+    document.getElementById("tpStatus").innerText = req > 0 ? `0 / ${req} screenshot(s) provided` : "No mandatory screenshot required.";
+    document.getElementById("tpFiles").value = ""; document.getElementById("tpLinks").value = ""; document.getElementById("tpPreviewGrid").innerHTML = "";
     const refPics = (t.pics && t.pics.length) ? t.pics : (t.pic ? [t.pic] : []);
-    refBox.innerHTML = refPics.map(src => `<img src="${src}" />`).join("");
+    document.getElementById("tpRefPics").innerHTML = refPics.map(src => `<img src="${src}" />`).join("");
     document.getElementById("taskProofModal").classList.remove("hidden");
   };
-
-  window.closeTaskProofModal = () => {
-    window._activeProofTask = null;
-    document.getElementById("taskProofModal").classList.add("hidden");
-  };
-
+  window.closeTaskProofModal = () => { window._activeProofTask = null; document.getElementById("taskProofModal").classList.add("hidden"); };
   window.refreshProofPreview = () => {
     const files = [...(document.getElementById("tpFiles")?.files || [])];
     const links = parseImageLinks(document.getElementById("tpLinks")?.value || "");
     const total = files.length + links.length;
-    const grid = document.getElementById("tpPreviewGrid");
-    grid.innerHTML = "";
-    files.slice(0, 10).forEach(f => {
-      const img = document.createElement("img");
-      img.src = URL.createObjectURL(f);
-      grid.appendChild(img);
-    });
-    links.slice(0, Math.max(0, 10 - files.length)).forEach(u => {
-      const img = document.createElement("img");
-      img.src = u;
-      grid.appendChild(img);
-    });
+    const grid = document.getElementById("tpPreviewGrid"); grid.innerHTML = "";
+    files.slice(0, 10).forEach(f => { const img = document.createElement("img"); img.src = URL.createObjectURL(f); grid.appendChild(img); });
+    links.slice(0, Math.max(0, 10 - files.length)).forEach(u => { const img = document.createElement("img"); img.src = u; grid.appendChild(img); });
     const req = window._activeProofTask?.proofCount || 0;
-    document.getElementById("tpStatus").innerText = req > 0
-      ? `${Math.min(total, 10)} / ${req} screenshot(s) provided (upload or link)`
-      : `${Math.min(total, 10)} screenshot(s) provided`;
+    document.getElementById("tpStatus").innerText = req > 0 ? `${Math.min(total, 10)} / ${req} screenshot(s) provided` : `${Math.min(total, 10)} screenshot(s) provided`;
   };
-
   window.submitTaskProof = async () => {
-    const t = window._activeProofTask;
-    if (!t) return;
-    const files = [...(document.getElementById("tpFiles").files || [])];
-    const links = parseImageLinks(document.getElementById("tpLinks").value || "");
-    const total = files.length + links.length;
+    const t = window._activeProofTask; if (!t) return;
+    const total = (document.getElementById("tpFiles").files?.length || 0) + parseImageLinks(document.getElementById("tpLinks").value || "").length;
     const req = t.proofCount || 0;
     if (total > 10) return alert("Maximum 10 screenshots allowed.");
-    if (req > 0 && total < req) return alert(`Please provide at least ${req} screenshot(s) via upload or link.`);
+    if (req > 0 && total < req) return alert(`Please provide at least ${req} screenshot(s).`);
     await updateDoc(doc(db, "tasks", t.id), { remaining: increment(-1) });
     await updateDoc(doc(db, "users", me.uid), { coins: increment(1), coinsEarned: increment(1) });
-    me.coins = (me.coins || 0) + 1;
-    me.coinsEarned = (me.coinsEarned || 0) + 1;
-    syncStats();
-    window.closeTaskProofModal();
-    await window.renderTasks();
-    alert(`Proof submitted (${files.length} screenshot(s)). +1 Coin!`);
+    me.coins += 1; me.coinsEarned = (me.coinsEarned || 0) + 1; syncStats();
+    window.closeTaskProofModal(); await window.renderTasks(); alert("+1 Coin!");
   };
 
   window.openAdSlot = () => {
-    const ads = cfg.adminAds || [];
-    if (!ads.length) return alert("No ads in queue.");
+    const ads = cfg.adminAds || []; if (!ads.length) return alert("No ads in queue.");
     window.open(ads[adIndex % ads.length].link, "_blank");
-    let left = 15;
-    clearInterval(adTimerId);
-    adTimerId = setInterval(() => {
-      left--;
-      document.getElementById("adTimerText").innerText = `Timer: ${left}s • Cooldown: 2h/owner (max 12/day)`;
-      if (left <= 0) { clearInterval(adTimerId); adReady = true; document.getElementById("btnClaimAdSlot").disabled = false; }
-    }, 1000);
+    let left = 15; clearInterval(adTimerId);
+    adTimerId = setInterval(() => { left--; document.getElementById("adTimerText").innerText = `Timer: ${left}s • Cooldown: 2h/owner (max 12/day)`; if (left <= 0) { clearInterval(adTimerId); adReady = true; document.getElementById("btnClaimAdSlot").disabled = false; } }, 1000);
   };
-
   window.claimAdSlot = async () => {
     if (!adReady) return;
     await updateDoc(doc(db, "users", me.uid), { coins: increment(1), coinsEarned: increment(1) });
-    me.coins += 1; me.coinsEarned = (me.coinsEarned || 0) + 1;
-    syncStats();
-    window.nextAdSlot();
-    alert("+1 Coin!");
+    me.coins += 1; me.coinsEarned = (me.coinsEarned || 0) + 1; syncStats(); window.nextAdSlot(); alert("+1 Coin!");
   };
-
-  window.nextAdSlot = () => {
-    clearInterval(adTimerId); adReady = false; adIndex++;
-    document.getElementById("btnClaimAdSlot").disabled = true;
-    document.getElementById("adSlotLabel").innerText = `Ad Slot #${adIndex + 1}`;
-    document.getElementById("adTimerText").innerText = "Timer: 15s • Cooldown: 2h/owner (max 12/day)";
-  };
+  window.nextAdSlot = () => { clearInterval(adTimerId); adReady = false; adIndex++; document.getElementById("btnClaimAdSlot").disabled = true; document.getElementById("adSlotLabel").innerText = `Ad Slot #${adIndex + 1}`; document.getElementById("adTimerText").innerText = "Timer: 15s • Cooldown: 2h/owner (max 12/day)"; };
 
   window.renderMyTasks = async () => {
-    const snap = await getDocs(collection(db, "tasks"));
-    const box = document.getElementById("myTasksContainer");
-    box.innerHTML = "";
-    snap.forEach(d => {
-      const t = d.data();
-      if (t.ownerEmail === me.email) box.innerHTML += `<div class="task-card"><b>${t.platform} • ${t.service}</b><span>Left: ${t.remaining}</span></div>`;
-    });
+    const snap = await getDocs(collection(db, "tasks")); const box = document.getElementById("myTasksContainer"); box.innerHTML = "";
+    snap.forEach(d => { const t = d.data(); if (t.ownerEmail === me.email) box.innerHTML += `<div class="task-card"><b>${t.platform} • ${t.service}</b><span>Left: ${t.remaining}</span></div>`; });
     if (!box.innerHTML) box.innerHTML = "<p style='color:var(--muted);'>No campaigns yet.</p>";
   };
 
   window.renderAdmin = async () => {
     await loadConfig();
-    const uSnap = await getDocs(collection(db, "users"));
-    const tSnap = await getDocs(collection(db, "tasks"));
-    document.getElementById("admUsersCount").innerText = uSnap.size;
-    document.getElementById("admFeePool").innerText = cfg.adminPool || 0;
-    document.getElementById("admAdsCount").innerText = (cfg.adminAds || []).length;
-    document.getElementById("admTasksCount").innerText = tSnap.size;
-    document.getElementById("admFeeInput").value = cfg.commission ?? 5;
-    document.getElementById("admTgSupportInput").value = cfg.tgSupport || "https://t.me/BoostSwap7";
-
-    const adsBox = document.getElementById("admAdsList");
-    adsBox.innerHTML = "";
-    (cfg.adminAds || []).forEach(a => window.addAdRow(a.link));
-
-    const tb = document.getElementById("admUsersBody");
-    tb.innerHTML = "";
-    uSnap.forEach(d => { const u = d.data(); tb.innerHTML += `<tr><td>${u.username || "-"}</td><td>${u.email || "-"}</td><td>${u.coins ?? 0}</td></tr>`; });
+    const uSnap = await getDocs(collection(db, "users")); const tSnap = await getDocs(collection(db, "tasks"));
+    document.getElementById("admUsersCount").innerText = uSnap.size; document.getElementById("admFeePool").innerText = cfg.adminPool || 0;
+    document.getElementById("admAdsCount").innerText = (cfg.adminAds || []).length; document.getElementById("admTasksCount").innerText = tSnap.size;
+    document.getElementById("admFeeInput").value = cfg.commission ?? 5; document.getElementById("admTgSupportInput").value = cfg.tgSupport || "https://t.me/BoostSwap7";
+    const adsBox = document.getElementById("admAdsList"); adsBox.innerHTML = ""; (cfg.adminAds || []).forEach(a => window.addAdRow(a.link));
+    const tb = document.getElementById("admUsersBody"); tb.innerHTML = ""; uSnap.forEach(d => { const u = d.data(); tb.innerHTML += `<tr><td>${u.username || "-"}</td><td>${u.email || "-"}</td><td>${u.coins ?? 0}</td></tr>`; });
   };
-
-  window.addAdRow = (link = "") => {
-    const div = document.createElement("div");
-    div.style.cssText = "display:flex; gap:8px; margin-bottom:8px;";
-    div.innerHTML = `<input type="url" class="adm-ad-link" value="${link}" placeholder="https://..." style="margin:0;" /><button class="btn-danger" onclick="this.parentElement.remove()">X</button>`;
-    document.getElementById("admAdsList").appendChild(div);
-  };
-
-  window.saveAdminAds = async () => {
-    const links = [...document.querySelectorAll(".adm-ad-link")].map(i => ({ link: i.value.trim() })).filter(x => x.link);
-    await setDoc(doc(db, "settings", "global"), { adminAds: links }, { merge: true });
-    cfg.adminAds = links;
-    document.getElementById("admAdsCount").innerText = links.length;
-    alert("Ad queue saved.");
-  };
-
+  window.addAdRow = (link = "") => { const div = document.createElement("div"); div.style.cssText = "display:flex;gap:8px;margin-bottom:8px;"; div.innerHTML = `<input type="url" class="adm-ad-link" value="${link}" placeholder="https://..." style="margin:0;" /><button class="btn-danger" type="button" onclick="this.parentElement.remove()">X</button>`; document.getElementById("admAdsList").appendChild(div); };
+  window.saveAdminAds = async () => { const links = [...document.querySelectorAll(".adm-ad-link")].map(i => ({ link: i.value.trim() })).filter(x => x.link); await setDoc(doc(db, "settings", "global"), { adminAds: links }, { merge: true }); cfg.adminAds = links; document.getElementById("admAdsCount").innerText = links.length; alert("Ad queue saved."); };
   window.grantUserCoins = async () => {
-    const email = document.getElementById("grantUserEmail").value.trim().toLowerCase();
-    const amount = parseInt(document.getElementById("grantCoinAmount").value) || 0;
+    const email = document.getElementById("grantUserEmail").value.trim().toLowerCase(); const amount = parseInt(document.getElementById("grantCoinAmount").value) || 0;
     if (!email || amount < 1) return alert("Enter valid email and coin amount.");
-    const q = query(collection(db, "users"), where("email", "==", email));
-    const snap = await getDocs(q);
+    const snap = await getDocs(query(collection(db, "users"), where("email", "==", email)));
     if (snap.empty) return alert("User not found.");
-    for (const d of snap.docs) {
-      await updateDoc(doc(db, "users", d.id), { coins: increment(amount) });
-      if (d.id === me.uid) { me.coins = (me.coins || 0) + amount; syncStats(); }
-    }
-    alert(`Added ${amount} coins to ${email}.`);
-    await window.renderAdmin();
+    for (const d of snap.docs) { await updateDoc(doc(db, "users", d.id), { coins: increment(amount) }); if (d.id === me.uid) { me.coins += amount; syncStats(); } }
+    alert(`Added ${amount} coins to ${email}.`); await window.renderAdmin();
   };
-
   window.saveAdminConfig = async () => {
     const commission = parseInt(document.getElementById("admFeeInput").value) || 0;
     const tgSupport = document.getElementById("admTgSupportInput").value.trim() || "https://t.me/BoostSwap7";
     await setDoc(doc(db, "settings", "global"), { commission, tgSupport }, { merge: true });
     cfg.commission = commission; cfg.tgSupport = tgSupport;
-    document.getElementById("feePctLabel").innerText = commission;
-    document.getElementById("supportFab").href = tgSupport;
-    window.updateChargePreview();
-    alert("Config saved.");
+    document.getElementById("feePctLabel").innerText = commission; document.getElementById("supportFab").href = tgSupport;
+    window.updateChargePreview(); alert("Config saved.");
   };
-
   window.openPlatformEarn = async (plat) => { await window.navTo("earn"); document.getElementById("filterPlatform").value = plat; await window.renderTasks(); };
   window.openPlatformPromote = async (plat) => { await window.navTo("promote"); document.getElementById("campPlatform").value = plat; window.syncServiceOptions(); };
 </script>
@@ -1167,33 +994,12 @@
   });
   document.getElementById("pwaInstallBtn")?.addEventListener("click", async () => {
     if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
+    deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
     document.getElementById("pwaInstallBanner")?.classList.add("hidden");
   });
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
 </script>
-
-  <!-- TASK PROOF MODAL (Multi-screenshot 1-10) -->
-  <div id="taskProofModal" class="modal-bg hidden">
-    <div class="modal-box">
-      <h3 id="tpTitle" style="margin-top:0;">Submit Task Proof</h3>
-      <p id="tpRules" style="font-size:13px; color:var(--muted); white-space:pre-line;"></p>
-      <div id="tpRefPics" class="thumb-grid"></div>
-      <label id="tpReqLabel">Upload Screenshots OR Paste Screenshot Links</label>
-      <input type="file" id="tpFiles" accept="image/*" multiple onchange="window.refreshProofPreview()" />
-      <textarea id="tpLinks" rows="2" placeholder="Optional screenshot links (1 per line or comma-separated)" oninput="window.refreshProofPreview()"></textarea>
-      <div id="tpPreviewGrid" class="thumb-grid"></div>
-      <div id="tpStatus" style="font-size:12px; color:var(--warning); margin-bottom:10px;"></div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-success" style="flex:1;" onclick="window.submitTaskProof()">Submit &amp; Claim</button>
-        <button class="btn-danger" onclick="window.closeTaskProofModal()">Cancel</button>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
