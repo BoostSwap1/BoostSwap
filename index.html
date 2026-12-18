@@ -93,19 +93,21 @@
     .drawer-item:hover { background: var(--surface-soft); color: var(--primary); }
 
     .shell { max-width: 1200px; margin: 0 auto; padding: 18px 16px 92px; }
-    .dual-top-boxes { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
-    @media (min-width: 760px) { .dual-top-boxes { grid-template-columns: 1fr 1fr; } }
-    .watch-box-card {
-      background: linear-gradient(125deg, #4f46e5 0%, #06b6d4 55%, #ec4899 100%);
-      border-radius: 22px; padding: 20px; box-shadow: var(--shadow); color: #fff;
+
+    /* Single Centered Gradient Ad Hero matching screenshot */
+    .ad-hero-single {
+      background: linear-gradient(125deg, #4f46e5 0%, #06b6d4 52%, #ec4899 100%);
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 18px;
+      display: flex; justify-content: center; align-items: center;
     }
-    .btn-big-box {
-      width: 100%; padding: 16px 18px; border-radius: 16px; border: none;
-      background: #ffffff; color: #0f172a; font-size: 18px; font-weight: 900; cursor: pointer;
+    .btn-big-ad {
+      width: 100%; max-width: 680px; padding: 16px 24px; border-radius: 16px; border: none;
+      background: #ffffff; color: #0f172a; font-size: 19px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(2,6,23,0.22);
     }
 
     .stats-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
-    @media (min-width: 720px) { .stats-4 { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 900px) { .stats-4 { grid-template-columns: repeat(4, 1fr); } }
     .stat-box { padding: 16px; }
     .stat-val { font-size: 22px; font-weight: 800; }
     .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -146,6 +148,17 @@
     .ad-countdown-big { font-size: 44px; font-weight: 900; color: var(--warning); margin: 12px 0; }
     .ad-watch-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
 
+    .rule-alert {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
     .ad-slot { margin: 18px auto; text-align: center; overflow-x: auto; max-width: 100%; min-height: 12px; }
     .support-fab {
       position: fixed; right: 16px; bottom: 16px; z-index: 140;
@@ -154,11 +167,11 @@
       box-shadow: 0 12px 28px rgba(99,102,241,0.4); cursor: pointer; text-decoration: none;
     }
     .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.75); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
     .thumb-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .thumb-grid img { width: 80px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .thumb-grid img { width: 88px; height: 62px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
   </style>
   <script>
     window.__authReady = false;
@@ -190,7 +203,7 @@
 
     <div class="desktop-auth-pitch">
       <h2 style="margin-top:0;">Grow Together With Zero Ad Spend</h2>
-      <p style="color:var(--muted);">Watch/Subscribe once per user; regular video views reset after 24 hours.</p>
+      <p style="color:var(--muted);">Watch/Subscribe once per user; regular video views reset after 24 hours. Full watch screenshot proof required for video tasks.</p>
     </div>
 
     <div class="auth-card">
@@ -256,16 +269,12 @@
 
     <main class="shell">
       <section id="secDashboard">
-        <!-- Two Separate Top Boxes: Watch Ads & Watch Social Videos -->
-        <div class="dual-top-boxes">
-          <div class="watch-box-card">
-            <button class="btn-big-box" type="button" onclick="window.navTo('adqueue')">Watch Ads (15s)</button>
-          </div>
-          <div class="watch-box-card">
-            <button class="btn-big-box" type="button" onclick="document.getElementById('choosePlatformPanel').scrollIntoView({behavior:'smooth'})">Watch Videos &amp; Tasks</button>
-          </div>
+        <!-- Single Centered Ad Watch Button Only -->
+        <div class="ad-hero-single">
+          <button class="btn-big-ad" type="button" onclick="window.navTo('adqueue')">Watch Ads (15s)</button>
         </div>
 
+        <!-- Stats Row -->
         <div class="stats-4">
           <div class="stat-box">
             <div style="display:flex; justify-content:space-between; align-items:center;"><span>👤</span><button class="mini-pill" type="button" onclick="window.copyUsername()">Copy</button></div>
@@ -277,13 +286,13 @@
           <div class="stat-box"><div class="stat-val" id="statSpentCoins">0</div><div class="stat-lbl">Coins Spent</div></div>
         </div>
 
-        <!-- Bottom Choose Platform & Campaign Builder -->
+        <!-- Choose Platform & Tasks with Screenshot Proof -->
         <div class="panel" id="choosePlatformPanel">
           <div class="choose-plat-head">
             <div class="choose-plat-icon">⚡</div>
             <div>
               <h3 style="margin:0; font-size:17px;">Choose Platform</h3>
-              <div style="font-size:12px; color:var(--muted);">Select a platform to view tasks below and configure credits/quantity.</div>
+              <div style="font-size:12px; color:var(--muted);">Select a platform to view tasks below. Video/social tasks require full-watch screenshot proof.</div>
             </div>
           </div>
           <div class="choose-plat-grid" id="choosePlatformGrid">
@@ -320,6 +329,7 @@
           <div id="inlinePlatformTasks" style="margin-top:16px;"></div>
         </div>
 
+        <!-- Create Campaign (with Screenshot Proof Requirement Option) -->
         <div class="panel">
           <h3 style="margin-top:0;">Create Campaign</h3>
           <label>Platform</label>
@@ -356,15 +366,22 @@
           </div>
           <label>Target Link</label>
           <input type="url" id="campLink" placeholder="https://..." />
-          <label>Instructions</label>
-          <textarea id="campRules" rows="2"></textarea>
+          <label>Required Screenshots (Default: 1 for Video/Social Proof)</label>
+          <select id="campProofCount">
+            <option value="1" selected>1 Screenshot (Recommended)</option>
+            <option value="2">2 Screenshots</option>
+            <option value="3">3 Screenshots</option>
+            <option value="0">0 (No screenshot)</option>
+          </select>
+          <label>Instructions / Watch Rules</label>
+          <textarea id="campRules" rows="2" placeholder="e.g. Watch full video until red progress bar is complete and attach screenshot."></textarea>
           <button class="btn-success" type="button" style="width:100%;" onclick="window.submitCampaign()">Publish Campaign</button>
         </div>
 
         <div class="ad-slot" id="slotDashboard728"></div>
       </section>
 
-      <!-- DEDICATED AD WATCH (15s) -->
+      <!-- DEDICATED AD WATCH (15s - No Screenshot Required) -->
       <section id="secAdQueue" class="panel hidden">
         <div class="ad-watch-hero">
           <h2 style="margin:0 0 6px;" id="adSlotLabel">Ad Slot #1</h2>
@@ -379,7 +396,7 @@
         <div class="ad-slot" id="slotEarn300"></div>
       </section>
 
-      <!-- SUBMIT AD CAMPAIGN (WITH CREDITS & 5% FEE) -->
+      <!-- SEPARATE AD SUBMISSION AT BOTTOM -->
       <section id="secSubmitAd" class="panel hidden">
         <h3 style="margin-top:0;">Submit Ad Link to Queue</h3>
         <label>Ad Title</label>
@@ -396,7 +413,7 @@
         <div id="myTasksContainer">Loading...</div>
       </section>
 
-      <!-- ADMIN PANEL WITH DYNAMIC AD CODE SLOTS -->
+      <!-- ADMIN PANEL -->
       <section id="secAdmin" class="panel hidden">
         <h2 style="margin-top:0; color:var(--warning);">Admin Panel</h2>
         <div class="stats-4">
@@ -461,13 +478,24 @@
     </div>
   </div>
 
-  <!-- TASK PROOF MODAL -->
+  <!-- TASK PROOF MODAL (WITH STRICT WATCH SCREENSHOT RULES) -->
   <div id="taskProofModal" class="modal-bg hidden">
     <div class="modal-box">
-      <h3 id="tpTitle" style="margin-top:0;">Complete Task</h3>
+      <h3 id="tpTitle" style="margin-top:0;">Submit Task Proof</h3>
+      <div class="rule-alert">
+        <b>Mandatory Proof Rules:</b><br/>
+        • Watch the full video (e.g., for a 1-minute video, watch all 1 minute until the progress bar is complete and red).<br/>
+        • Screenshot must clearly show the completed watch/action state.<br/>
+        • Fake, cropped, or unverified screenshots will be rejected.
+      </div>
       <p id="tpRules" style="font-size:13px; color:var(--muted); white-space:pre-line;"></p>
+      <label id="tpReqLabel">Upload Screenshot(s)</label>
+      <input type="file" id="tpFiles" accept="image/*" multiple onchange="window.refreshProofPreview()" />
+      <textarea id="tpLinks" rows="2" placeholder="Optional screenshot image URL(s)" oninput="window.refreshProofPreview()"></textarea>
+      <div id="tpPreviewGrid" class="thumb-grid"></div>
+      <div id="tpStatus" style="font-size:12px; color:var(--warning); margin-bottom:10px;"></div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-success" type="button" style="flex:1;" onclick="window.submitTaskProof()">Claim +1</button>
+        <button class="btn-success" type="button" style="flex:1;" onclick="window.submitTaskProof()">Submit Proof &amp; Claim</button>
         <button class="btn-danger" type="button" onclick="window.closeTaskProofModal()">Cancel</button>
       </div>
     </div>
@@ -762,6 +790,7 @@
       platform: document.getElementById("campPlatform").value,
       service: document.getElementById("campService").value,
       link: document.getElementById("campLink").value.trim(),
+      proofCount: parseInt(document.getElementById("campProofCount").value, 10) || 0,
       rules: document.getElementById("campRules").value.trim(),
       remaining: net,
       ownerEmail: me.email
@@ -778,6 +807,10 @@
     if (s.includes("watch time") || s.includes("subscrib") || s.includes("follow") || s.includes("member")) return "once";
     if (s.includes("like")) return "like";
     return "24h";
+  }
+
+  function parseImageLinks(raw) {
+    return (raw || "").split(/[\n,]+/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
   }
 
   window._tasksCache = {};
@@ -817,37 +850,72 @@
       return;
     }
 
-    box.innerHTML = items.map(t => `
-      <div class="task-card">
-        <div style="flex:1;min-width:210px;">
-          <b>${t.platform} • ${t.service}</b>
-          <div style="font-size:12px;color:var(--muted);">Left: ${t.remaining} ${t.rules ? "• " + t.rules : ""}</div>
+    box.innerHTML = items.map(t => {
+      const req = t.proofCount ?? 1;
+      return `
+        <div class="task-card">
+          <div style="flex:1;min-width:210px;">
+            <b>${t.platform} • ${t.service}</b>
+            <div style="font-size:12px;color:var(--muted);">Left: ${t.remaining} • Proof: ${req} screenshot(s) ${t.rules ? "• " + t.rules : ""}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${t.link ? `<a class="btn-action" href="${t.link}" target="_blank">Open</a>` : ""}
+            <button class="btn-success" type="button" onclick="window.openTaskProofModal('${t.id}')">${req > 0 ? `Submit Proof (${req})` : "Complete +1"}</button>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          ${t.link ? `<a class="btn-action" href="${t.link}" target="_blank">Open</a>` : ""}
-          <button class="btn-success" type="button" onclick="window.openTaskProofModal('${t.id}')">Complete +1</button>
-        </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   };
 
   window.openTaskProofModal = (taskId) => {
     const t = window._tasksCache[taskId]; if (!t) return;
     window._activeProofTask = t;
+    const req = t.proofCount ?? 1;
     document.getElementById("tpTitle").innerText = `${t.platform} • ${t.service}`;
-    document.getElementById("tpRules").innerText = t.rules || "Complete the action and claim your coin.";
+    document.getElementById("tpRules").innerText = t.rules || "Watch the video completely until the red progress bar is full, then upload proof.";
+    document.getElementById("tpReqLabel").innerText = req > 0 ? `Upload ${req} Screenshot(s) (Full Watch Proof)` : "Optional Screenshots";
+    document.getElementById("tpFiles").value = "";
+    document.getElementById("tpLinks").value = "";
+    document.getElementById("tpPreviewGrid").innerHTML = "";
+    document.getElementById("tpStatus").innerText = req > 0 ? `0 / ${req} screenshot(s) attached` : "No mandatory screenshot.";
     document.getElementById("taskProofModal").classList.remove("hidden");
   };
   window.closeTaskProofModal = () => { window._activeProofTask = null; document.getElementById("taskProofModal").classList.add("hidden"); };
+  window.refreshProofPreview = () => {
+    const files = [...(document.getElementById("tpFiles")?.files || [])];
+    const links = parseImageLinks(document.getElementById("tpLinks")?.value || "");
+    const total = files.length + links.length;
+    const grid = document.getElementById("tpPreviewGrid"); grid.innerHTML = "";
+    files.slice(0, 10).forEach(f => { const img = document.createElement("img"); img.src = URL.createObjectURL(f); grid.appendChild(img); });
+    links.slice(0, Math.max(0, 10 - files.length)).forEach(u => { const img = document.createElement("img"); img.src = u; grid.appendChild(img); });
+    const req = window._activeProofTask?.proofCount ?? 1;
+    document.getElementById("tpStatus").innerText = req > 0 ? `${Math.min(total, 10)} / ${req} screenshot(s) attached` : `${Math.min(total, 10)} screenshot(s) attached`;
+  };
   window.submitTaskProof = async () => {
     const t = window._activeProofTask; if (!t) return;
+    const req = t.proofCount ?? 1;
+    const files = [...(document.getElementById("tpFiles")?.files || [])];
+    const links = parseImageLinks(document.getElementById("tpLinks")?.value || "");
+    const total = files.length + links.length;
+    if (req > 0 && total < req) return alert(`Please upload at least ${req} screenshot(s) showing full watch/completion.`);
+
+    const proofData = await Promise.all(files.slice(0, 3).map(file => new Promise(resolve => {
+      const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => resolve(""); r.readAsDataURL(file);
+    })));
+    const proofs = [...proofData.filter(Boolean), ...links].slice(0, 5);
+
     await updateDoc(doc(db, "tasks", t.id), { remaining: increment(-1) });
+    await addDoc(collection(db, "taskProofs"), {
+      taskId: t.id, platform: t.platform, service: t.service,
+      workerUid: me.uid, workerEmail: me.email, ownerEmail: t.ownerEmail || "",
+      proofs, createdAt: Date.now()
+    });
     await setDoc(doc(db, "taskCompletions", `${me.uid}_${t.id}`), { uid: me.uid, taskId: t.id, rule: getTaskRuleType(t.service), lastAt: Date.now() }, { merge: true });
     await updateDoc(doc(db, "users", me.uid), { coins: increment(1), coinsEarned: increment(1) });
     me.coins += 1; me.coinsEarned = (me.coinsEarned || 0) + 1; syncStats();
     window.closeTaskProofModal();
     await window.selectPlatformTile(activePlatform);
-    alert("+1 Coin!");
+    alert("Proof submitted! +1 Coin.");
   };
 
   window.updateAdSlotUI = () => {
